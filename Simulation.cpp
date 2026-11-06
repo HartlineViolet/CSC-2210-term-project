@@ -19,8 +19,8 @@ bool Simulation::isEmpty(int x, int y) const {
     return grid_[y][x] == nullptr;
 }
 
+//unused rn maybe used later
 bool Simulation::movePixel(Pixel& pixel, int newX, int newY) {
-
     if (!isEmpty(newX, newY))
         return false;
 
@@ -28,14 +28,15 @@ bool Simulation::movePixel(Pixel& pixel, int newX, int newY) {
     int oldY = pixel.getY();
 
     grid_[newY][newX] = std::move(grid_[oldY][oldX]);
-
     grid_[newY][newX]->setPos(newX, newY);
 
     return true;
 }
 
+/*
+ * adds a pixel to the grid
+ */
 void Simulation::addPixel(std::unique_ptr<Pixel> pixel) {
-
     int x = pixel->getX();
     int y = pixel->getY();
 
@@ -44,12 +45,12 @@ void Simulation::addPixel(std::unique_ptr<Pixel> pixel) {
     }
 }
 
+/*
+ * simply calls update on every non-null pixel
+ */
 void Simulation::update() {
-
     for (int y = height_ - 1; y >= 0; y--) {
-
         for (int x = 0; x < width_; x++) {
-
             if (grid_[y][x] != nullptr) {
                 grid_[y][x]->update(*this);
             }

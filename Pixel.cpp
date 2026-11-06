@@ -33,7 +33,6 @@ void Pixel::setColor(SDL_Color color) {
 }
 
 
-
 void Pixel::describe() const {
     cout << "(" << getX() << ", " << getY() << "), "
     << "(" << (int)getColor().r << ", " << (int)getColor().g << ", " << (int)getColor().b << ")"
@@ -42,34 +41,4 @@ void Pixel::describe() const {
 
 int Pixel::random(int a, int b) {
     return a + rand() % (b - a + 1);
-}
-
-void Pixel::move(const int x, const int y, const int dir) {
-    switch (dir) {
-        case 1: //up
-            setPos(x, y-8);
-            break;
-        case 2: //up,right
-            setPos(x+8, y-8);
-            break;
-        case 3: //right
-            setPos(x+8, y);
-            break;
-        case 4: //down,right
-            setPos(x+8, y+8);
-            break;
-        case 5: //down
-            setPos(x, y+8);
-            break;
-        case 6: //down, left
-            setPos(x-8, y+8);
-            break;
-        case 7: //left
-            setPos(x-8, y);
-            break;
-        case 8: //up,left
-            setPos(x-8, y-8);
-            break;
-        default: break; //moves nowhere
-    }
 }
