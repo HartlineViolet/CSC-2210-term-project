@@ -5,16 +5,17 @@
 #include <SDL3/SDL.h>
 
 #include "Simulation.h"
-#include "Sand.h"
-#include "Rock.h"
+#include "powders/Sand.h"
+#include "solids/Rock.h"
+#include "liquids/Water.h"
+#include "immovable_materials/Steel.h"
 
 constexpr int WINDOW_WIDTH {800};
 constexpr int WINDOW_HEIGHT {800};
 constexpr int PIXEL_SIZE {8};
-const string TYPE {"Rock"};
+string type {"Steel"};
 
-int main(int argc, char* argv[]) {
-
+int main() {
     SDL_Init(SDL_INIT_VIDEO);
 
     SDL_Window* window = SDL_CreateWindow(
@@ -39,15 +40,36 @@ int main(int argc, char* argv[]) {
                 running = false;
             }
 
+            if (event.type == SDL_EVENT_KEY_DOWN) {
+                switch (event.key.key) {
+                    case SDLK_1:
+                        type = "Sand";
+                        break;
+                    case SDLK_2:
+                        type = "Rock";
+                        break;
+                    case SDLK_3:
+                        type = "Water";
+                        break;
+                    case SDLK_4:
+                        type = "Steel";
+                        break;
+                }
+            }
+
             //rework later this checks all mouse clicks, bad
             if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN) {
                 int x = static_cast<int>(event.button.x) / PIXEL_SIZE;
                 int y = static_cast<int>(event.button.y) / PIXEL_SIZE;
 
-                if (TYPE == "Sand") {
-                    simulation.addPixel(std::make_unique<Sand>(x, y));
-                } else if (TYPE == "Rock") {
-                    simulation.addPixel(std::make_unique<Rock>(x, y));
+                if (type == "Sand") {
+                    simulation.addPixel(make_unique<Sand>(x, y));
+                } else if (type == "Rock") {
+                    simulation.addPixel(make_unique<Rock>(x, y));
+                } else if (type == "Water") {
+                    simulation.addPixel(make_unique<Water>(x, y));
+                } else if (type == "Steel") {
+                    simulation.addPixel(make_unique<Steel>(x, y));
                 }
             }
         }

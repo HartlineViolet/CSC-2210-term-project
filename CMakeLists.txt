@@ -15,12 +15,24 @@ add_executable(CSC_2210_term_project
         main.cpp
         Pixel.cpp
         Pixel.h
-        Sand.cpp
-        Sand.h
-        Rock.cpp
-        Rock.h
+        powders/Sand.cpp
+        powders/Sand.h
+        solids/Rock.cpp
+        solids/Rock.h
         Simulation.cpp
-        Simulation.h)
+        Simulation.h
+        liquids/Water.cpp
+        liquids/Water.h
+        material_states/Liquid.cpp
+        material_states/Liquid.h
+        material_states/Solid.cpp
+        material_states/Solid.h
+        material_states/Powder.cpp
+        material_states/Powder.h
+        material_states/ImmovableMaterial.cpp
+        material_states/ImmovableMaterial.h
+        immovable_materials/Steel.cpp
+        immovable_materials/Steel.h)
 
 # Link to the actual SDL3 library.
 target_link_libraries(CSC_2210_term_project PRIVATE SDL3::SDL3)
