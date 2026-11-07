@@ -14,6 +14,8 @@ protected:
     SDL_Color color_;
     int x_;
     int y_;
+    int density_;
+    int temp_;
 public:
     Pixel(int x, int y);
     Pixel(int x, int y, SDL_Color color);

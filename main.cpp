@@ -10,7 +10,7 @@
 #include "liquids/Water.h"
 #include "immovable_materials/Steel.h"
 
-constexpr int WINDOW_WIDTH {800};
+constexpr int WINDOW_WIDTH {1600};
 constexpr int WINDOW_HEIGHT {800};
 constexpr int PIXEL_SIZE {8};
 string type {"Steel"};
@@ -27,7 +27,7 @@ int main() {
 
     SDL_Renderer* renderer = SDL_CreateRenderer(window, nullptr);
 
-    Simulation simulation(100, 100);
+    Simulation simulation(WINDOW_WIDTH/PIXEL_SIZE, WINDOW_HEIGHT/PIXEL_SIZE);
 
     bool running = true;
     SDL_Event event;
