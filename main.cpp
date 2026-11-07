@@ -32,9 +32,14 @@ int main() {
     bool running = true;
     SDL_Event event;
 
+    bool mouseDown = false;
+    int x {0};
+    int y {0};
+
     //game loop
     while (running) {
-        this_thread::sleep_for(chrono::milliseconds(50));
+        this_thread::sleep_for(chrono::milliseconds(5));
+
         while (SDL_PollEvent(&event)) {
             if (event.type == SDL_EVENT_QUIT) {
                 running = false;
@@ -59,18 +64,22 @@ int main() {
 
             //rework later this checks all mouse clicks, bad
             if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN) {
-                int x = static_cast<int>(event.button.x) / PIXEL_SIZE;
-                int y = static_cast<int>(event.button.y) / PIXEL_SIZE;
-
-                if (type == "Sand") {
-                    simulation.addPixel(make_unique<Sand>(x, y));
-                } else if (type == "Rock") {
-                    simulation.addPixel(make_unique<Rock>(x, y));
-                } else if (type == "Water") {
-                    simulation.addPixel(make_unique<Water>(x, y));
-                } else if (type == "Steel") {
-                    simulation.addPixel(make_unique<Steel>(x, y));
-                }
+                mouseDown = true;
+            } else if (event.type == SDL_EVENT_MOUSE_BUTTON_UP) {
+                mouseDown = false;
+            }
+            x = static_cast<int>(event.button.x) / PIXEL_SIZE;
+            y = static_cast<int>(event.button.y) / PIXEL_SIZE;
+        }
+        if (mouseDown) {
+            if (type == "Sand") {
+                simulation.addPixel(make_unique<Sand>(x, y));
+            } else if (type == "Rock") {
+                simulation.addPixel(make_unique<Rock>(x, y));
+            } else if (type == "Water") {
+                simulation.addPixel(make_unique<Water>(x, y));
+            } else if (type == "Steel") {
+                simulation.addPixel(make_unique<Steel>(x, y));
             }
         }
         simulation.update();

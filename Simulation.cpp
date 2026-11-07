@@ -1,5 +1,10 @@
 #include "Simulation.h"
 
+#include <iostream>
+#include <ostream>
+
+using namespace std;
+
 Simulation::Simulation(int width, int height)
     : width_{width},
       height_{height} {
