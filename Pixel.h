@@ -15,7 +15,9 @@ protected:
     int x_;
     int y_;
     int density_;
-    int temp_;
+    int temp_ = 100;
+    string type_;
+    void setType(string type);
 public:
     Pixel(int x, int y);
     Pixel(int x, int y, SDL_Color color);
@@ -27,7 +29,9 @@ public:
     void setPos(int x, int y);
     void describe() const;
     virtual void update(Simulation& simulation) = 0;
-    void move(int x, int y, int dir);
+    string getType() const;
+    int getTemp() const;
+    void setTemp(int temp);
 
     int random(int a, int b); //helper for generating colors
 };

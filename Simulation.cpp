@@ -1,13 +1,19 @@
 #include "Simulation.h"
 
 #include <iostream>
-#include <ostream>
+#include <fstream>
+#include <sstream>
+
+#include "immovable_materials/Steel.h"
+#include "liquids/Water.h"
+#include "powders/Sand.h"
+#include "solids/Rock.h"
 
 using namespace std;
 
-Simulation::Simulation(int width, int height)
+Simulation::Simulation(int width, int height, int pixelSize)
     : width_{width},
-      height_{height} {
+      height_{height}, pixelSize_ {pixelSize} {
 
     grid_.resize(height_);
 
@@ -41,13 +47,34 @@ bool Simulation::movePixel(Pixel& pixel, int newX, int newY) {
 /*
  * adds a pixel to the grid
  */
-void Simulation::addPixel(std::unique_ptr<Pixel> pixel) {
+void Simulation::addPixel(string type, int x, int y) {
+    if (type == "Sand") {
+        addHelper(make_unique<Sand>(x, y));
+    } else if (type == "Rock") {
+        addHelper(make_unique<Rock>(x, y));
+    } else if (type == "Water") {
+        addHelper(make_unique<Water>(x, y));
+    } else if (type == "Steel") {
+        addHelper(make_unique<Steel>(x, y));
+    }
+}
+
+void Simulation::addHelper(unique_ptr<Pixel> pixel) {
     int x = pixel->getX();
     int y = pixel->getY();
-
     if (isEmpty(x, y)) {
         grid_[y][x] = std::move(pixel);
     }
+}
+
+/*
+ * set a pixel to the grid
+ */
+void Simulation::setPixel(std::unique_ptr<Pixel> pixel) {
+    int x = pixel->getX();
+    int y = pixel->getY();
+
+    grid_[y][x] = std::move(pixel);
 }
 
 /*
@@ -68,7 +95,6 @@ void Simulation::render(SDL_Renderer* renderer) const {
     SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
     SDL_RenderClear(renderer);
 
-    constexpr int PIXEL_SIZE = 8;
 
     for (const auto& row : grid_) {
         for (const auto& pixel : row) {
@@ -87,10 +113,10 @@ void Simulation::render(SDL_Renderer* renderer) const {
             );
 
             SDL_FRect rect = {
-                static_cast<float>(pixel->getX() * PIXEL_SIZE),
-                static_cast<float>(pixel->getY() * PIXEL_SIZE),
-                static_cast<float>(PIXEL_SIZE),
-                static_cast<float>(PIXEL_SIZE)
+                static_cast<float>(pixel->getX() * pixelSize_),
+                static_cast<float>(pixel->getY() * pixelSize_),
+                static_cast<float>(pixelSize_),
+                static_cast<float>(pixelSize_)
             };
 
             SDL_RenderFillRect(renderer, &rect);
@@ -98,4 +124,47 @@ void Simulation::render(SDL_Renderer* renderer) const {
     }
 
     SDL_RenderPresent(renderer);
+}
+
+bool Simulation::save(const string& filename) const{
+    ofstream outfile;
+    outfile.open(filename.c_str());
+    if (outfile.is_open()) {
+        for (int y = height_ - 1; y >= 0; y--) {
+            for (int x = 0; x < width_; x++) {
+                if (grid_[y][x] != nullptr) {
+                    outfile << x << " " << y << " "
+                    << grid_[y][x]->getType() << " "
+                    << grid_[y][x]->getTemp() << " " << endl;
+                }
+            }
+        }
+        outfile.close();
+        return true;
+    }
+    return false;
+
+}
+
+bool Simulation::load(const string& filename) {
+    ifstream infile;
+    infile.open(filename.c_str());
+    if (infile.is_open()) {
+        string line;
+        while (getline(infile, line)) {
+            int x = -1;
+            int y = -1;
+            string type;
+            int temp = -1;
+
+            istringstream iss(line);
+            if (iss >> x >> y >> type >> temp) {
+                addPixel(type, x, y);
+                grid_[y][x]->setTemp(temp);
+            }
+        }
+        infile.close();
+        return true;
+    }
+    return false;
 }

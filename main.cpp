@@ -12,8 +12,10 @@
 
 constexpr int WINDOW_WIDTH {1600};
 constexpr int WINDOW_HEIGHT {800};
-constexpr int PIXEL_SIZE {8};
-string type {"Steel"};
+constexpr int PIXEL_SIZE {4};
+string type {"Sand"};
+
+const string SAVE_LOCATION {"../local_save.txt"};
 
 int main() {
     SDL_Init(SDL_INIT_VIDEO);
@@ -27,7 +29,7 @@ int main() {
 
     SDL_Renderer* renderer = SDL_CreateRenderer(window, nullptr);
 
-    Simulation simulation(WINDOW_WIDTH/PIXEL_SIZE, WINDOW_HEIGHT/PIXEL_SIZE);
+    Simulation simulation(WINDOW_WIDTH/PIXEL_SIZE, WINDOW_HEIGHT/PIXEL_SIZE, PIXEL_SIZE);
 
     bool running = true;
     SDL_Event event;
@@ -35,6 +37,8 @@ int main() {
     bool mouseDown = false;
     int x {0};
     int y {0};
+
+    simulation.load(SAVE_LOCATION);
 
     //game loop
     while (running) {
@@ -59,6 +63,10 @@ int main() {
                     case SDLK_4:
                         type = "Steel";
                         break;
+                    case SDLK_S:
+                        if (simulation.save(SAVE_LOCATION)) {
+                            cout << "Saved!\n";
+                        } else {cout << "Failed to save\n";}
                 }
             }
 
@@ -72,15 +80,7 @@ int main() {
             y = static_cast<int>(event.button.y) / PIXEL_SIZE;
         }
         if (mouseDown) {
-            if (type == "Sand") {
-                simulation.addPixel(make_unique<Sand>(x, y));
-            } else if (type == "Rock") {
-                simulation.addPixel(make_unique<Rock>(x, y));
-            } else if (type == "Water") {
-                simulation.addPixel(make_unique<Water>(x, y));
-            } else if (type == "Steel") {
-                simulation.addPixel(make_unique<Steel>(x, y));
-            }
+            simulation.addPixel(type, x, y);
         }
         simulation.update();
         simulation.render(renderer);

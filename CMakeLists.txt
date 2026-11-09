@@ -32,7 +32,8 @@ add_executable(CSC_2210_term_project
         material_states/ImmovableMaterial.cpp
         material_states/ImmovableMaterial.h
         immovable_materials/Steel.cpp
-        immovable_materials/Steel.h)
+        immovable_materials/Steel.h
+)
 
 # Link to the actual SDL3 library.
 target_link_libraries(CSC_2210_term_project PRIVATE SDL3::SDL3)

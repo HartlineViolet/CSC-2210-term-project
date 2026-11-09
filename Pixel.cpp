@@ -2,6 +2,7 @@
 #include "SDL3/SDL_pixels.h"
 
 #include <iostream>
+#include <utility>
 #include <vector>
 #include <string>
 
@@ -35,8 +36,26 @@ void Pixel::setColor(SDL_Color color) {
 
 void Pixel::describe() const {
     cout << "(" << getX() << ", " << getY() << "), "
-    << "(" << (int)getColor().r << ", " << (int)getColor().g << ", " << (int)getColor().b << ")"
+    << "(" << static_cast<int>(getColor().r) << ", "
+    << static_cast<int>(getColor().g) << ", "
+    << static_cast<int>(getColor().b) << ")"
     << endl;
+}
+
+string Pixel::getType() const {
+    return type_;
+}
+
+int Pixel::getTemp() const {
+    return temp_;
+}
+
+void Pixel::setTemp(int temp) {
+    temp_ = temp;
+}
+
+void Pixel::setType(string type) {
+    type_ = std::move(type); //move instead of copy for better space efficiency
 }
 
 int Pixel::random(int a, int b) {
