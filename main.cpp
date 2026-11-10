@@ -14,6 +14,8 @@ string type {"Sand"};
 
 const string SAVE_LOCATION {"./saves/local_save.txt"};
 
+
+
 int main() {
     SDL_Init(SDL_INIT_VIDEO);
 
@@ -38,10 +40,12 @@ int main() {
     simulation.load(SAVE_LOCATION);
 
     Icon saveIcon {"./assets/save_icon.txt"};
+    SDL_HideCursor();
+
 
     //game loop
     while (running) {
-        this_thread::sleep_for(chrono::milliseconds(5));
+        this_thread::sleep_for(chrono::microseconds(1000));
 
         while (SDL_PollEvent(&event)) {
             if (event.type == SDL_EVENT_QUIT) {
@@ -85,6 +89,7 @@ int main() {
         }
         simulation.update();
         simulation.render(renderer);
+        simulation.renderMouse(x,y,1,renderer);
 
         saveIcon.draw(renderer, PIXEL_SIZE);
         SDL_RenderPresent(renderer);

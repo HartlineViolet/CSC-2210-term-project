@@ -14,6 +14,7 @@ private:
     int height_;
     vector<vector<unique_ptr<Pixel>>> grid_;
     int pixelSize_;
+    const float BORDER_SIZE = 1;
     void addHelper(unique_ptr<Pixel> pixel);
 public:
     Simulation(int width, int height, int pixelSize);
@@ -27,8 +28,10 @@ public:
     void setPixel(unique_ptr<Pixel> pixel);
 
     void update();
+    float updateTemp(int x, int y);
 
     void render(SDL_Renderer* renderer) const;
+    void renderMouse(int x, int y, int radius, SDL_Renderer* renderer);
 
     bool save(const string& filename) const;
     bool load(const string& filename);

@@ -15,9 +15,12 @@ protected:
     int x_;
     int y_;
     int density_;
-    int temp_ = 100;
+    float temp_ = 0;
+    float conductivity_ = 0.5;
     string type_;
     void setType(string type);
+
+    const int GRAVITY = 100;
 public:
     Pixel(int x, int y);
     Pixel(int x, int y, SDL_Color color);
@@ -29,9 +32,11 @@ public:
     void setPos(int x, int y);
     void describe() const;
     virtual void update(Simulation& simulation) = 0;
+    //virtual void interact(Simulation& simulation);
     string getType() const;
-    int getTemp() const;
-    void setTemp(int temp);
+    float getTemp() const;
+    void setTemp(float temp);
+    float getConductivity() const;
 
     int random(int a, int b); //helper for generating colors
 };

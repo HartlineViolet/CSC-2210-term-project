@@ -30,7 +30,7 @@ bool Simulation::isEmpty(int x, int y) const {
     return grid_[y][x] == nullptr;
 }
 
-//unused rn maybe used later
+
 bool Simulation::movePixel(Pixel& pixel, int newX, int newY) {
     if (!isEmpty(newX, newY))
         return false;
@@ -77,6 +77,28 @@ void Simulation::setPixel(std::unique_ptr<Pixel> pixel) {
     grid_[y][x] = std::move(pixel);
 }
 
+float Simulation::updateTemp(int x, int y) {
+    float currentTemp = grid_[y][x]->getTemp();
+    float left = currentTemp;
+    float right = currentTemp;
+    float top = currentTemp;
+    float bot = currentTemp;
+    if (x > 0) {
+        left = grid_[y][x-1]->getTemp();
+    }
+    if (x < width_ - 1) {
+        right = grid_[y][x+1]->getTemp();
+    }
+    if (y > 0) {
+        top = grid_[y-1][x]->getTemp();
+    }
+    if (y < height_ - 1) {
+        bot = grid_[y+1][x]->getTemp();
+    }
+
+    return (left + right + top + bot)/4.f * grid_[y][x]->getConductivity();
+}
+
 /*
  * simply calls update on every non-null pixel
  */
@@ -85,6 +107,7 @@ void Simulation::update() {
         for (int x = 0; x < width_; x++) {
             if (grid_[y][x] != nullptr) {
                 grid_[y][x]->update(*this);
+                //grid_[y][x]->setTemp(updateTemp(x,y));
             }
         }
     }
@@ -121,8 +144,6 @@ void Simulation::render(SDL_Renderer* renderer) const {
 
         }
     }
-
-    //SDL_RenderPresent(renderer);
 }
 
 bool Simulation::save(const string& filename) const{
@@ -166,4 +187,42 @@ bool Simulation::load(const string& filename) {
         return true;
     }
     return false;
+}
+
+
+void Simulation::renderMouse(int x, int y, int radius, SDL_Renderer* renderer) {
+    SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
+    switch (radius) {
+        case 1:
+            SDL_FRect left = {
+                static_cast<float>(x * pixelSize_),
+                static_cast<float>(y * pixelSize_),
+                BORDER_SIZE,
+                static_cast<float>(pixelSize_)
+            };
+            SDL_FRect right = {
+                static_cast<float>(x * pixelSize_) + pixelSize_-BORDER_SIZE,
+                static_cast<float>(y * pixelSize_),
+                BORDER_SIZE,
+                static_cast<float>(pixelSize_)
+            };
+
+            SDL_FRect top = {
+                static_cast<float>(x * pixelSize_),
+                static_cast<float>(y * pixelSize_),
+                static_cast<float>(pixelSize_),
+                BORDER_SIZE
+            };
+            SDL_FRect bot = {
+                static_cast<float>(x * pixelSize_),
+                static_cast<float>(y * pixelSize_)+ pixelSize_-BORDER_SIZE,
+                static_cast<float>(pixelSize_),
+                BORDER_SIZE
+            };
+
+            SDL_RenderFillRect(renderer, &left);
+            SDL_RenderFillRect(renderer, &right);
+            SDL_RenderFillRect(renderer, &top);
+            SDL_RenderFillRect(renderer, &bot);
+    }
 }

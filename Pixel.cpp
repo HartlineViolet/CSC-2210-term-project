@@ -46,16 +46,20 @@ string Pixel::getType() const {
     return type_;
 }
 
-int Pixel::getTemp() const {
+float Pixel::getTemp() const {
     return temp_;
 }
 
-void Pixel::setTemp(int temp) {
+void Pixel::setTemp(float temp) {
     temp_ = temp;
 }
 
 void Pixel::setType(string type) {
     type_ = std::move(type); //move instead of copy for better space efficiency
+}
+
+float Pixel::getConductivity() const {
+    return conductivity_;
 }
 
 int Pixel::random(int a, int b) {
