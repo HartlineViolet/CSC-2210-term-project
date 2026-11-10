@@ -4,11 +4,8 @@
 #include <thread>
 #include <SDL3/SDL.h>
 
+#include "Icon.h"
 #include "Simulation.h"
-#include "powders/Sand.h"
-#include "solids/Rock.h"
-#include "liquids/Water.h"
-#include "immovable_materials/Steel.h"
 
 constexpr int WINDOW_WIDTH {1600};
 constexpr int WINDOW_HEIGHT {800};
@@ -16,6 +13,21 @@ constexpr int PIXEL_SIZE {4};
 string type {"Sand"};
 
 const string SAVE_LOCATION {"../local_save.txt"};
+
+void renderGUI(SDL_Renderer* renderer) {
+    float baseSize {PIXEL_SIZE * 8};
+    float marginSize {PIXEL_SIZE * 8};
+    SDL_SetRenderDrawColor(renderer, 200, 200, 200, 255);
+
+    SDL_FRect base = {
+        WINDOW_WIDTH - baseSize - marginSize,
+        marginSize,
+        baseSize,
+        baseSize
+    };
+
+    SDL_RenderFillRect(renderer, &base);
+}
 
 int main() {
     SDL_Init(SDL_INIT_VIDEO);
@@ -39,6 +51,8 @@ int main() {
     int y {0};
 
     simulation.load(SAVE_LOCATION);
+
+    Icon icon {"./icon.txt"};
 
     //game loop
     while (running) {
@@ -84,6 +98,10 @@ int main() {
         }
         simulation.update();
         simulation.render(renderer);
+
+        renderGUI(renderer);
+        icon.draw(renderer, PIXEL_SIZE);
+        SDL_RenderPresent(renderer);
     }
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
@@ -91,3 +109,4 @@ int main() {
 
     return 0;
 }
+

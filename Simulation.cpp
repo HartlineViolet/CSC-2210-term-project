@@ -91,10 +91,8 @@ void Simulation::update() {
 }
 
 void Simulation::render(SDL_Renderer* renderer) const {
-
     SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
     SDL_RenderClear(renderer);
-
 
     for (const auto& row : grid_) {
         for (const auto& pixel : row) {
@@ -120,10 +118,11 @@ void Simulation::render(SDL_Renderer* renderer) const {
             };
 
             SDL_RenderFillRect(renderer, &rect);
+
         }
     }
 
-    SDL_RenderPresent(renderer);
+    //SDL_RenderPresent(renderer);
 }
 
 bool Simulation::save(const string& filename) const{
