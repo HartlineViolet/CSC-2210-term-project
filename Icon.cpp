@@ -12,9 +12,9 @@ Icon::Icon(string filename) {
     if (infile.is_open()) {
         string line;
         getline(infile,line);
-        height_ = stoi(line);
-        getline(infile,line);
         width_ = stoi(line);
+        getline(infile,line);
+        height_ = stoi(line);
         getline(infile,line);
         x_ = stoi(line);
         getline(infile,line);
@@ -47,23 +47,35 @@ Icon::Icon(string filename) {
 }
 
 
-void Icon::draw(SDL_Renderer* renderer, int pixelSize) {
+void Icon::draw(SDL_Renderer* renderer, float pixelSize) {
+    //draws the hitbox for the icon
+    /*SDL_SetRenderDrawColor(renderer, 0, 0, 255, 255);
+    SDL_FRect back = {
+        static_cast<float>(x_),
+        static_cast<float>(y_),
+        static_cast<float>(width_),
+        static_cast<float>(height_)
+
+    };
+    SDL_RenderFillRect(renderer, &back);*/
     for (int y = height_ - 1; y >= 0; y--) {
         for (int x = 0; x < width_; x++) {
-            if (iconGrid_[y][x] == 0) {
-                SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
-            } else {
-                SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
-            }
-            cout << iconGrid_[y][x];
-            SDL_FRect rect = {
-                static_cast<float>(x_ + x*4),
-                static_cast<float>(y_ + y*4),
-                4,
-                4
-            };
+            SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
+            if (iconGrid_[y][x] == 1) {
+                SDL_FRect rect = {
+                    x_ + x*pixelSize,
+                    y_ + y*pixelSize,
+                    pixelSize,
+                    pixelSize
+                };
 
-            SDL_RenderFillRect(renderer, &rect);
+                SDL_RenderFillRect(renderer, &rect);
+            }
         }
     }
+
+}
+
+bool Icon::inBounds(int x, int y) const {
+    return x >= x_ && x <= x_ + width_ && y >= y_ && y <= y_ + height_;
 }

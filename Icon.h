@@ -21,7 +21,7 @@ class Icon {
 public:
     Icon(string filename);
     bool inBounds(int x, int y) const;
-    void draw(SDL_Renderer* renderer, int pixelSize);
+    void draw(SDL_Renderer* renderer, float pixelSize);
 };
 
 

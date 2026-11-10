@@ -12,22 +12,7 @@ constexpr int WINDOW_HEIGHT {800};
 constexpr int PIXEL_SIZE {4};
 string type {"Sand"};
 
-const string SAVE_LOCATION {"../local_save.txt"};
-
-void renderGUI(SDL_Renderer* renderer) {
-    float baseSize {PIXEL_SIZE * 8};
-    float marginSize {PIXEL_SIZE * 8};
-    SDL_SetRenderDrawColor(renderer, 200, 200, 200, 255);
-
-    SDL_FRect base = {
-        WINDOW_WIDTH - baseSize - marginSize,
-        marginSize,
-        baseSize,
-        baseSize
-    };
-
-    SDL_RenderFillRect(renderer, &base);
-}
+const string SAVE_LOCATION {"./saves/local_save.txt"};
 
 int main() {
     SDL_Init(SDL_INIT_VIDEO);
@@ -52,7 +37,7 @@ int main() {
 
     simulation.load(SAVE_LOCATION);
 
-    Icon icon {"./icon.txt"};
+    Icon saveIcon {"./assets/save_icon.txt"};
 
     //game loop
     while (running) {
@@ -77,16 +62,18 @@ int main() {
                     case SDLK_4:
                         type = "Steel";
                         break;
-                    case SDLK_S:
-                        if (simulation.save(SAVE_LOCATION)) {
-                            cout << "Saved!\n";
-                        } else {cout << "Failed to save\n";}
+                    default: break;
                 }
             }
 
-            //rework later this checks all mouse clicks, bad
             if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN) {
-                mouseDown = true;
+                if (saveIcon.inBounds(event.button.x, event.button.y)) {
+                    if (simulation.save(SAVE_LOCATION)) {
+                        cout << "Saved!\n";
+                    } else {cout << "Failed to save\n";}
+                }else {
+                    mouseDown = true;
+                }
             } else if (event.type == SDL_EVENT_MOUSE_BUTTON_UP) {
                 mouseDown = false;
             }
@@ -99,8 +86,7 @@ int main() {
         simulation.update();
         simulation.render(renderer);
 
-        renderGUI(renderer);
-        icon.draw(renderer, PIXEL_SIZE);
+        saveIcon.draw(renderer, PIXEL_SIZE);
         SDL_RenderPresent(renderer);
     }
     SDL_DestroyRenderer(renderer);
