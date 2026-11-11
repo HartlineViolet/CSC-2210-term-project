@@ -22,6 +22,34 @@ Simulation::Simulation(int width, int height, int pixelSize)
     }
 }
 
+void Simulation::setCursor(int radius) {
+    cursorRadius_ = radius;
+    cursorPoints_.resize(radius*2+1);
+    for (auto& row : cursorPoints_) {
+        row.resize(radius*2+1);
+    }
+
+    //clear the entire cursor grid, set to 0
+    for (auto& row : cursorPoints_) {
+        for (auto& i : row) {
+            row[i] = 0;
+        }
+    }
+
+    switch (radius) {
+        case 0:
+            cursorPoints_[0][0] = 1;
+            break;
+        case 1:
+            cursorPoints_[0][1] = 1;
+            cursorPoints_[1][0] = 1;
+            cursorPoints_[1][1] = 1;
+            cursorPoints_[1][2] = 1;
+            cursorPoints_[2][1] = 1;
+            break;
+    }
+}
+
 bool Simulation::isEmpty(int x, int y) const {
 
     if (x < 0 || x >= width_ || y < 0 || y >= height_)
@@ -189,40 +217,60 @@ bool Simulation::load(const string& filename) {
     return false;
 }
 
+void Simulation::drawOutline(int x, int y, SDL_Renderer* renderer) {
+    SDL_FRect left = {
+        static_cast<float>(x * pixelSize_),
+        static_cast<float>(y * pixelSize_),
+        BORDER_SIZE,
+        static_cast<float>(pixelSize_)
+    };
+    SDL_FRect right = {
+        static_cast<float>(x * pixelSize_) + pixelSize_-BORDER_SIZE,
+        static_cast<float>(y * pixelSize_),
+        BORDER_SIZE,
+        static_cast<float>(pixelSize_)
+    };
 
-void Simulation::renderMouse(int x, int y, int radius, SDL_Renderer* renderer) {
+    SDL_FRect top = {
+        static_cast<float>(x * pixelSize_),
+        static_cast<float>(y * pixelSize_),
+        static_cast<float>(pixelSize_),
+        BORDER_SIZE
+    };
+    SDL_FRect bot = {
+        static_cast<float>(x * pixelSize_),
+        static_cast<float>(y * pixelSize_)+ pixelSize_-BORDER_SIZE,
+        static_cast<float>(pixelSize_),
+        BORDER_SIZE
+    };
+
+    SDL_RenderFillRect(renderer, &left);
+    SDL_RenderFillRect(renderer, &right);
+    SDL_RenderFillRect(renderer, &top);
+    SDL_RenderFillRect(renderer, &bot);
+}
+
+void Simulation::renderMouse(int x, int y, SDL_Renderer* renderer) {
     SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
-    switch (radius) {
-        case 1:
-            SDL_FRect left = {
-                static_cast<float>(x * pixelSize_),
-                static_cast<float>(y * pixelSize_),
-                BORDER_SIZE,
-                static_cast<float>(pixelSize_)
-            };
-            SDL_FRect right = {
-                static_cast<float>(x * pixelSize_) + pixelSize_-BORDER_SIZE,
-                static_cast<float>(y * pixelSize_),
-                BORDER_SIZE,
-                static_cast<float>(pixelSize_)
-            };
+    int j = 0;
+    for (auto& row : cursorPoints_) {
+        for (int i = 0; i < row.size(); i++) {
+            if (row[i] == 1) {
+                drawOutline(x+j-cursorRadius_, y+i-cursorRadius_, renderer);
+            }
+        }
+        j++;
+    }
+}
 
-            SDL_FRect top = {
-                static_cast<float>(x * pixelSize_),
-                static_cast<float>(y * pixelSize_),
-                static_cast<float>(pixelSize_),
-                BORDER_SIZE
-            };
-            SDL_FRect bot = {
-                static_cast<float>(x * pixelSize_),
-                static_cast<float>(y * pixelSize_)+ pixelSize_-BORDER_SIZE,
-                static_cast<float>(pixelSize_),
-                BORDER_SIZE
-            };
-
-            SDL_RenderFillRect(renderer, &left);
-            SDL_RenderFillRect(renderer, &right);
-            SDL_RenderFillRect(renderer, &top);
-            SDL_RenderFillRect(renderer, &bot);
+void Simulation::clickEvent(string type, int x, int y) {
+    int j = 0;
+    for (auto& row : cursorPoints_) {
+        for (int i = 0; i < row.size(); i++) {
+            if (row[i] == 1) {
+                addPixel(type,x+j-cursorRadius_, y+i-cursorRadius_);
+            }
+        }
+        j++;
     }
 }

@@ -14,10 +14,13 @@ private:
     int height_;
     vector<vector<unique_ptr<Pixel>>> grid_;
     int pixelSize_;
-    const float BORDER_SIZE = 1;
+    int cursorRadius_ {1};
+    vector<vector<int>> cursorPoints_;
+    const float BORDER_SIZE {1.f};
     void addHelper(unique_ptr<Pixel> pixel);
 public:
     Simulation(int width, int height, int pixelSize);
+    void setCursor(int radius);
 
     bool isEmpty(int x, int y) const;
 
@@ -31,7 +34,9 @@ public:
     float updateTemp(int x, int y);
 
     void render(SDL_Renderer* renderer) const;
-    void renderMouse(int x, int y, int radius, SDL_Renderer* renderer);
+    void renderMouse(int x, int y, SDL_Renderer* renderer);
+    void drawOutline(int x, int y, SDL_Renderer* renderer);
+    void clickEvent(string type, int x, int y);
 
     bool save(const string& filename) const;
     bool load(const string& filename);

@@ -10,6 +10,7 @@
 constexpr int WINDOW_WIDTH {1600};
 constexpr int WINDOW_HEIGHT {800};
 constexpr int PIXEL_SIZE {4};
+constexpr int CURSOR_SIZE {1};
 string type {"Sand"};
 
 const string SAVE_LOCATION {"./saves/local_save.txt"};
@@ -29,6 +30,7 @@ int main() {
     SDL_Renderer* renderer = SDL_CreateRenderer(window, nullptr);
 
     Simulation simulation(WINDOW_WIDTH/PIXEL_SIZE, WINDOW_HEIGHT/PIXEL_SIZE, PIXEL_SIZE);
+    simulation.setCursor(CURSOR_SIZE);
 
     bool running = true;
     SDL_Event event;
@@ -45,7 +47,7 @@ int main() {
 
     //game loop
     while (running) {
-        this_thread::sleep_for(chrono::microseconds(1000));
+        this_thread::sleep_for(chrono::milliseconds(5));
 
         while (SDL_PollEvent(&event)) {
             if (event.type == SDL_EVENT_QUIT) {
@@ -85,11 +87,12 @@ int main() {
             y = static_cast<int>(event.button.y) / PIXEL_SIZE;
         }
         if (mouseDown) {
-            simulation.addPixel(type, x, y);
+            simulation.clickEvent(type,x,y);
+            //simulation.addPixel(type, x, y);
         }
         simulation.update();
         simulation.render(renderer);
-        simulation.renderMouse(x,y,1,renderer);
+        simulation.renderMouse(x,y,renderer);
 
         saveIcon.draw(renderer, PIXEL_SIZE);
         SDL_RenderPresent(renderer);
