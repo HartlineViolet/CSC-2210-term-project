@@ -47,6 +47,77 @@ void Simulation::setCursor(int radius) {
             cursorPoints_[1][2] = 1;
             cursorPoints_[2][1] = 1;
             break;
+        case 2:
+            cursorPoints_[0][2] = 1;
+
+            cursorPoints_[1][1] = 1;
+            cursorPoints_[1][2] = 1;
+            cursorPoints_[1][3] = 1;
+
+            cursorPoints_[2][0] = 1;
+            cursorPoints_[2][1] = 1;
+            cursorPoints_[2][2] = 1;
+            cursorPoints_[2][3] = 1;
+            cursorPoints_[2][4] = 1;
+
+            cursorPoints_[3][1] = 1;
+            cursorPoints_[3][2] = 1;
+            cursorPoints_[3][3] = 1;
+
+            cursorPoints_[4][2] = 1;
+            break;
+        case 3:
+            cursorPoints_[0][2] = 1;
+            cursorPoints_[0][3] = 1;
+            cursorPoints_[0][4] = 1;
+
+            cursorPoints_[1][1] = 1;
+            cursorPoints_[1][2] = 1;
+            cursorPoints_[1][3] = 1;
+            cursorPoints_[1][4] = 1;
+            cursorPoints_[1][5] = 1;
+
+            cursorPoints_[2][0] = 1;
+            cursorPoints_[2][1] = 1;
+            cursorPoints_[2][2] = 1;
+            cursorPoints_[2][3] = 1;
+            cursorPoints_[2][4] = 1;
+            cursorPoints_[2][5] = 1;
+            cursorPoints_[2][6] = 1;
+
+            cursorPoints_[3][0] = 1;
+            cursorPoints_[3][1] = 1;
+            cursorPoints_[3][2] = 1;
+            cursorPoints_[3][3] = 1;
+            cursorPoints_[3][4] = 1;
+            cursorPoints_[3][5] = 1;
+            cursorPoints_[3][6] = 1;
+
+            cursorPoints_[4][0] = 1;
+            cursorPoints_[4][1] = 1;
+            cursorPoints_[4][2] = 1;
+            cursorPoints_[4][3] = 1;
+            cursorPoints_[4][4] = 1;
+            cursorPoints_[4][5] = 1;
+            cursorPoints_[4][6] = 1;
+
+            cursorPoints_[5][1] = 1;
+            cursorPoints_[5][2] = 1;
+            cursorPoints_[5][3] = 1;
+            cursorPoints_[5][4] = 1;
+            cursorPoints_[5][5] = 1;
+
+            cursorPoints_[6][2] = 1;
+            cursorPoints_[6][3] = 1;
+            cursorPoints_[6][4] = 1;
+            break;
+        default:
+            for (auto& row : cursorPoints_) {
+                for (int i = 0; i < row.size(); i++) {
+                    row[i] = 1;
+                }
+            }
+            break;
     }
 }
 
@@ -112,19 +183,19 @@ float Simulation::updateTemp(int x, int y) {
     float top = currentTemp;
     float bot = currentTemp;
     if (x > 0) {
-        left = grid_[y][x-1]->getTemp();
+        left = grid_[y][x-1]->getTemp() * grid_[y][x-1]->getConductivity();
     }
     if (x < width_ - 1) {
-        right = grid_[y][x+1]->getTemp();
+        right = grid_[y][x+1]->getTemp() * grid_[y][x+1]->getConductivity();
     }
     if (y > 0) {
-        top = grid_[y-1][x]->getTemp();
+        top = grid_[y-1][x]->getTemp() * grid_[y-1][x]->getConductivity();
     }
     if (y < height_ - 1) {
-        bot = grid_[y+1][x]->getTemp();
+        bot = grid_[y+1][x]->getTemp() * grid_[y+1][x]->getConductivity();
     }
 
-    return (left + right + top + bot)/4.f * grid_[y][x]->getConductivity();
+    return (left + right + top + bot)/4.f;
 }
 
 /*

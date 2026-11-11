@@ -10,7 +10,7 @@
 constexpr int WINDOW_WIDTH {1600};
 constexpr int WINDOW_HEIGHT {800};
 constexpr int PIXEL_SIZE {4};
-constexpr int CURSOR_SIZE {1};
+constexpr int CURSOR_SIZE {8};
 string type {"Sand"};
 
 const string SAVE_LOCATION {"./saves/local_save.txt"};
@@ -47,7 +47,8 @@ int main() {
 
     //game loop
     while (running) {
-        this_thread::sleep_for(chrono::milliseconds(5));
+        Uint64 frameStart = SDL_GetPerformanceCounter();
+        //this_thread::sleep_for(chrono::milliseconds(5));
 
         while (SDL_PollEvent(&event)) {
             if (event.type == SDL_EVENT_QUIT) {
@@ -96,6 +97,14 @@ int main() {
 
         saveIcon.draw(renderer, PIXEL_SIZE);
         SDL_RenderPresent(renderer);
+        Uint64 frameEnd = SDL_GetPerformanceCounter();
+
+        double frameTime = (double)(frameEnd - frameStart)
+                           / SDL_GetPerformanceFrequency();
+
+        double fps = 1.0 / frameTime;
+
+        std::cout << "FPS: " << fps << "\n";
     }
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
