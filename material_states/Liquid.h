@@ -4,8 +4,10 @@
 
 
 class Liquid : public Pixel {
+protected:
+    float viscosity_;
 public:
-    Liquid(int x, int y, SDL_Color c);
+    Liquid(int x, int y, SDL_Color c, int viscosity);
     void update(Simulation& simulation) override;
 };
 

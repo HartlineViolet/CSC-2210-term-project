@@ -35,6 +35,8 @@ add_executable(CSC_2210_term_project
         immovable_materials/Steel.h
         Icon.cpp
         Icon.h
+        liquids/Honey.cpp
+        liquids/Honey.h
 )
 
 # Link to the actual SDL3 library.

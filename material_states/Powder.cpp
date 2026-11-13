@@ -16,5 +16,5 @@ void Powder::update(Simulation& simulation) {
     if (simulation.movePixel(*this, x + direction, y + 1))
         return;
 
-    simulation.movePixel(*this, x - direction, y + 1);
+    //simulation.movePixel(*this, x - direction, y + 1);
 }

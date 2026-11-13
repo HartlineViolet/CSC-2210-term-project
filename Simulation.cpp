@@ -5,6 +5,7 @@
 #include <sstream>
 
 #include "immovable_materials/Steel.h"
+#include "liquids/Honey.h"
 #include "liquids/Water.h"
 #include "powders/Sand.h"
 #include "solids/Rock.h"
@@ -155,6 +156,8 @@ void Simulation::addPixel(string type, int x, int y) {
         addHelper(make_unique<Water>(x, y));
     } else if (type == "Steel") {
         addHelper(make_unique<Steel>(x, y));
+    } else if (type == "Honey") {
+        addHelper(make_unique<Honey>(x, y));
     }
 }
 

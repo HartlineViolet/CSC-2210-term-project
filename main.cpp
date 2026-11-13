@@ -10,7 +10,7 @@
 constexpr int WINDOW_WIDTH {1600};
 constexpr int WINDOW_HEIGHT {800};
 constexpr int PIXEL_SIZE {4};
-constexpr int CURSOR_SIZE {8};
+constexpr int CURSOR_SIZE {2};
 string type {"Sand"};
 
 const string SAVE_LOCATION {"./saves/local_save.txt"};
@@ -48,7 +48,7 @@ int main() {
     //game loop
     while (running) {
         Uint64 frameStart = SDL_GetPerformanceCounter();
-        //this_thread::sleep_for(chrono::milliseconds(5));
+        this_thread::sleep_for(chrono::milliseconds(5));
 
         while (SDL_PollEvent(&event)) {
             if (event.type == SDL_EVENT_QUIT) {
@@ -68,6 +68,9 @@ int main() {
                         break;
                     case SDLK_4:
                         type = "Steel";
+                        break;
+                    case SDLK_5:
+                        type = "Honey";
                         break;
                     default: break;
                 }
@@ -104,7 +107,7 @@ int main() {
 
         double fps = 1.0 / frameTime;
 
-        std::cout << "FPS: " << fps << "\n";
+        //std::cout << "FPS: " << fps << "\n";
     }
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);

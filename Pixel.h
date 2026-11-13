@@ -17,8 +17,10 @@ protected:
     int density_;
     float temp_ = 0;
     float conductivity_ = 0.5;
+    const float AIR_TEMP = 0;
+    const float AIR_CONDUCTIVITY = 0.5;
     string type_;
-    void setType(string type);
+    void setType(const string &type);
 
     const int GRAVITY = 100;
 public:
