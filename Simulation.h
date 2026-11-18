@@ -19,6 +19,7 @@ private:
     const float BORDER_SIZE {1.f};
     void addHelper(unique_ptr<Pixel> pixel);
 public:
+    const int SPEED {2};
     Simulation(int width, int height, int pixelSize);
     void setCursor(int radius);
 

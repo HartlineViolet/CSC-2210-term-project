@@ -206,7 +206,7 @@ float Simulation::updateTemp(int x, int y) {
  */
 void Simulation::update() {
     for (int y = height_ - 1; y >= 0; y--) {
-        for (int x = 0; x < width_; x++) {
+        for (int x = width_-1; x >= 0; x--) {
             if (grid_[y][x] != nullptr) {
                 grid_[y][x]->update(*this);
                 //grid_[y][x]->setTemp(updateTemp(x,y));

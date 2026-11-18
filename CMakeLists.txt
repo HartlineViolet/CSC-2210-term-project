@@ -37,6 +37,20 @@ add_executable(CSC_2210_term_project
         Icon.h
         liquids/Honey.cpp
         liquids/Honey.h
+        powders/Gravel.cpp
+        powders/Gravel.h
+        powders/GoldPowder.cpp
+        powders/GoldPowder.h
+        solids/Gold.cpp
+        solids/Gold.h
+        powders/CopperPowder.cpp
+        powders/CopperPowder.h
+        powders/DiamondPowder.cpp
+        powders/DiamondPowder.h
+        liquids/MoltenRock.cpp
+        liquids/MoltenRock.h
+        liquids/Blood.cpp
+        liquids/Blood.h
 )
 
 # Link to the actual SDL3 library.

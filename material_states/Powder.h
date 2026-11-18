@@ -4,8 +4,10 @@
 
 
 class Powder : public Pixel{
-    public:
-    Powder(int x, int y, SDL_Color c);
+protected:
+    int dispersal_;
+public:
+    Powder(int x, int y, SDL_Color c, int dispersal);
     void update(Simulation& simulation) override;
 };
 
