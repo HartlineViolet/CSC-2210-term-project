@@ -1,6 +1,5 @@
 #include <chrono>
 #include <iostream>
-#include <memory>
 #include <thread>
 #include <SDL3/SDL.h>
 
@@ -84,6 +83,9 @@ int main() {
                         break;
                     case SDLK_6:
                         type = "Steam";
+                        break;
+                    case SDLK_7:
+                        type = "MoltenRock";
                         break;
                     default: break;
                 }

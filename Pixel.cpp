@@ -61,12 +61,17 @@ void Pixel::setType(const string& type) {
 }
 
 float Pixel::getConductivity() const {
-    if (this != nullptr) {
-        return conductivity_;
-    }
-    return AIR_CONDUCTIVITY;
+    return conductivity_;
+}
+
+void Pixel::setConductivity(float conductivity) {
+    conductivity_ = conductivity;
 }
 
 int Pixel::random(int a, int b) {
     return a + rand() % (b - a + 1);
+}
+
+void Pixel::tempInteraction(Simulation& simulation) {
+
 }

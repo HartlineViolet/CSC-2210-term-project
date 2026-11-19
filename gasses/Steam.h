@@ -10,6 +10,7 @@
 class Steam : public Gas{
 public:
     Steam(int x, int y);
+    void tempInteraction(Simulation& simulation) override;
 };
 
 

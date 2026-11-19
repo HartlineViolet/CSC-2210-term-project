@@ -7,6 +7,7 @@
 #include "gasses/Steam.h"
 #include "immovable_materials/Steel.h"
 #include "liquids/Honey.h"
+#include "liquids/MoltenRock.h"
 #include "liquids/Water.h"
 #include "powders/Sand.h"
 #include "solids/Rock.h"
@@ -161,6 +162,8 @@ void Simulation::addPixel(string type, int x, int y) {
         addHelper(make_unique<Honey>(x, y));
     } else if (type == "Steam") {
         addHelper(make_unique<Steam>(x,y));
+    } else if (type == "MoltenRock") {
+        addHelper(make_unique<MoltenRock>(x,y));
     }
 }
 
@@ -182,38 +185,53 @@ void Simulation::setPixel(std::unique_ptr<Pixel> pixel) {
     grid_[y][x] = std::move(pixel);
 }
 
-float Simulation::calculateHeatTransfer(Pixel& current, Pixel& neighbor) {
-    float k1 = current.getConductivity();
-    float k2 = neighbor.getConductivity();
-
-    if (k1 + k2 == 0) return 0.0f;
-
-    float conductivity = (2.0f * k1 * k2) / (k1 + k2);
-
-    return conductivity * (neighbor.getTemp() - current.getTemp());
-}
-
 float Simulation::updateTemp(int x, int y) {
     float currentTemp = grid_[y][x]->getTemp();
+    float tempChange = 0.0f;
 
-    float left = currentTemp;
-    float right = currentTemp;
-    float top = currentTemp;
-    float bot = currentTemp;
+    constexpr float transferRate = 0.12f;
+
+    // Left
     if (x > 0 && grid_[y][x-1]) {
-        left = grid_[y][x-1]->getTemp() * grid_[y][x-1]->getConductivity();
-    }
-    if (x < width_ - 1 && grid_[y][x+1]) {
-        right = grid_[y][x+1]->getTemp() * grid_[y][x+1]->getConductivity();
-    }
-    if (y > 0 && grid_[y-1][x]) {
-        top = grid_[y-1][x]->getTemp() * grid_[y-1][x]->getConductivity();
-    }
-    if (y < height_ - 1 && grid_[y+1][x]) {
-        bot = grid_[y+1][x]->getTemp() * grid_[y+1][x]->getConductivity();
+        float neighborTemp = grid_[y][x-1]->getTemp();
+        float conductivity = grid_[y][x-1]->getConductivity();
+
+        tempChange += (neighborTemp - currentTemp) * conductivity * transferRate;
+    } else {
+        tempChange += (AIR_TEMP - currentTemp) * AIR_CONDUCTIVITY * transferRate;
     }
 
-    return (left + right + top + bot)/4.f;
+    // Right
+    if (x < width_ - 1 && grid_[y][x+1]) {
+        float neighborTemp = grid_[y][x+1]->getTemp();
+        float conductivity = grid_[y][x+1]->getConductivity();
+
+        tempChange += (neighborTemp - currentTemp) * conductivity * transferRate;
+    }else {
+        tempChange += (AIR_TEMP - currentTemp) * AIR_CONDUCTIVITY * transferRate;
+    }
+
+    // Top
+    if (y > 0 && grid_[y-1][x]) {
+        float neighborTemp = grid_[y-1][x]->getTemp();
+        float conductivity = grid_[y-1][x]->getConductivity();
+
+        tempChange += (neighborTemp - currentTemp) * conductivity * transferRate;
+    } else {
+        tempChange += (AIR_TEMP - currentTemp) * AIR_CONDUCTIVITY * transferRate;
+    }
+
+    // Bottom
+    if (y < height_ - 1 && grid_[y+1][x]) {
+        float neighborTemp = grid_[y+1][x]->getTemp();
+        float conductivity = grid_[y+1][x]->getConductivity();
+
+        tempChange += (neighborTemp - currentTemp) * conductivity * transferRate;
+    } else {
+        tempChange += (AIR_TEMP - currentTemp) * AIR_CONDUCTIVITY * transferRate;
+    }
+
+    return currentTemp + tempChange;
 }
 
 /*
@@ -223,7 +241,10 @@ void Simulation::update() {
     for (int y = height_ - 1; y >= 0; y--) {
         for (int x = width_-1; x >= 0; x--) {
             if (grid_[y][x] != nullptr) {
-                grid_[y][x]->setTemp(updateTemp(x,y));
+                float temp = updateTemp(x, y);
+                grid_[y][x]->setTemp(temp);
+                grid_[y][x]->tempInteraction(*this);
+                grid_[y][x]->setTemp(temp);
                 grid_[y][x]->update(*this);
             }
         }

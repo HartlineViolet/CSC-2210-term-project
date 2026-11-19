@@ -7,6 +7,7 @@
 class Rock : public Solid {
 public:
     Rock(int x, int y);
+    void tempInteraction(Simulation& simulation) override;
 };
 
 

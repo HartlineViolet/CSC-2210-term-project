@@ -6,6 +6,7 @@
 class Sand : public Powder {
 public:
      Sand(int x, int y);
+     void tempInteraction(Simulation& simulation) override;
 };
 
 

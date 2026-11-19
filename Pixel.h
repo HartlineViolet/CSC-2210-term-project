@@ -17,7 +17,6 @@ protected:
     int density_;
     float temp_ = 0;
     float conductivity_ = 0.5f;
-    const float AIR_CONDUCTIVITY = 0.5f;
     string type_;
     void setType(const string &type);
 
@@ -33,11 +32,12 @@ public:
     void setPos(int x, int y);
     void describe() const;
     virtual void update(Simulation& simulation) = 0;
-    //virtual void interact(Simulation& simulation);
+    virtual void tempInteraction(Simulation& simulation);
     string getType() const;
     float getTemp() const;
     void setTemp(float temp);
     float getConductivity() const;
+    void setConductivity(float conductivity);
 
     int random(int a, int b); //helper for generating colors
 };

@@ -57,6 +57,10 @@ add_executable(CSC_2210_term_project
         material_states/Gas.h
         gasses/Steam.cpp
         gasses/Steam.h
+        liquids/MoltenSteel.cpp
+        liquids/MoltenSteel.h
+        immovable_materials/Glass.cpp
+        immovable_materials/Glass.h
 )
 
 # Link to the actual SDL3 library.

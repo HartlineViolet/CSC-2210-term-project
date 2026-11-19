@@ -4,6 +4,9 @@
 
 
 class MoltenRock : public Liquid {
+public:
+    MoltenRock(int x, int y);
+    void tempInteraction(Simulation& simulation) override;
 };
 
 
