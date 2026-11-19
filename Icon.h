@@ -16,7 +16,7 @@ class Icon {
     int height_;
     int x_;
     int y_;
-    vector<vector<int>> iconGrid_;
+    vector<vector<SDL_Color>> iconGrid_;
 
 public:
     Icon(string filename);

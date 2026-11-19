@@ -3,10 +3,23 @@
 #include <fstream>
 #include <iostream>
 #include <string>
+#include <unordered_map>
 
 using namespace std;
 
+unordered_map<char, SDL_Color> COLORS;
+
+void initColors() {
+    COLORS['0'] = {0,0,0,0};
+    COLORS['w'] = {255,255,255,255};
+    COLORS['r'] = {255,0,0,255};
+    COLORS['g'] = {0,255,0,255};
+    COLORS['b'] = {0,0,255,255};
+}
+
+
 Icon::Icon(string filename) {
+    initColors();
     ifstream infile;
     infile.open(filename.c_str());
     if (infile.is_open()) {
@@ -29,15 +42,7 @@ Icon::Icon(string filename) {
         while (getline(infile, line)) {
             int i = 0;
             for (char c : line) {
-                switch (c) {
-                    case '1':
-                        iconGrid_[j][i] = 1;
-                        break;
-                    case '0':
-                        iconGrid_[j][i] = 0;
-                        break;
-                    default: break;
-                }
+                iconGrid_[j][i] = COLORS[c];
                 i++;
             }
             j++;
@@ -48,8 +53,8 @@ Icon::Icon(string filename) {
 
 
 void Icon::draw(SDL_Renderer* renderer, float pixelSize) {
-    //draws the hitbox for the icon
-    /*SDL_SetRenderDrawColor(renderer, 0, 0, 255, 255);
+    /*draws the hitbox for the icon
+    SDL_SetRenderDrawColor(renderer, 0, 0, 255, 255);
     SDL_FRect back = {
         static_cast<float>(x_),
         static_cast<float>(y_),
@@ -60,17 +65,18 @@ void Icon::draw(SDL_Renderer* renderer, float pixelSize) {
     SDL_RenderFillRect(renderer, &back);*/
     for (int y = height_ - 1; y >= 0; y--) {
         for (int x = 0; x < width_; x++) {
-            SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
-            if (iconGrid_[y][x] == 1) {
-                SDL_FRect rect = {
-                    x_ + x*pixelSize,
-                    y_ + y*pixelSize,
-                    pixelSize,
-                    pixelSize
-                };
-
-                SDL_RenderFillRect(renderer, &rect);
+            if (!iconGrid_[y][x].a) {
+                continue;
             }
+            SDL_SetRenderDrawColor(renderer,
+                iconGrid_[y][x].r, iconGrid_[y][x].g,
+                iconGrid_[y][x].b, iconGrid_[y][x].a);
+            SDL_FRect rect = {
+                x_ + x*pixelSize,y_ + y*pixelSize,
+                pixelSize,pixelSize
+            };
+
+            SDL_RenderFillRect(renderer, &rect);
         }
     }
 

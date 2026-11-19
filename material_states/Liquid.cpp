@@ -1,7 +1,6 @@
 #include "Liquid.h"
 
-Liquid::Liquid(int x, int y, SDL_Color c, float viscosity, int dispersal): Pixel(x, y, c) {
-    viscosity_ = viscosity;
+Liquid::Liquid(int x, int y, SDL_Color c, int dispersal): Pixel(x, y, c) {
     dispersal_ = dispersal;
 };
 

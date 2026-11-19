@@ -6,11 +6,12 @@
 
 #include "Icon.h"
 #include "Simulation.h"
+#include "Window.h"
 
 constexpr int WINDOW_WIDTH {1600};
 constexpr int WINDOW_HEIGHT {800};
 constexpr int PIXEL_SIZE {4};
-constexpr int CURSOR_SIZE {2};
+constexpr int CURSOR_SIZE {0};
 string type {"Sand"};
 
 const string SAVE_LOCATION {"./saves/local_save.txt"};
@@ -42,7 +43,16 @@ int main() {
     simulation.load(SAVE_LOCATION);
 
     Icon saveIcon {"./assets/save_icon.txt"};
+
     SDL_HideCursor();
+
+    Window materialPicker = Window(
+        WINDOW_WIDTH*2/3,
+        WINDOW_HEIGHT*2/3,
+        0,
+        0,
+        {100,100,100,255},
+        PIXEL_SIZE);
 
 
     //game loop
@@ -99,6 +109,7 @@ int main() {
         simulation.renderMouse(x,y,renderer);
 
         saveIcon.draw(renderer, PIXEL_SIZE);
+
         SDL_RenderPresent(renderer);
         Uint64 frameEnd = SDL_GetPerformanceCounter();
 

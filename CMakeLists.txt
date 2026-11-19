@@ -51,6 +51,8 @@ add_executable(CSC_2210_term_project
         liquids/MoltenRock.h
         liquids/Blood.cpp
         liquids/Blood.h
+        Window.cpp
+        Window.h
 )
 
 # Link to the actual SDL3 library.
