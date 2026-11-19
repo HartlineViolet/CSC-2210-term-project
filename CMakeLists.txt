@@ -53,6 +53,10 @@ add_executable(CSC_2210_term_project
         liquids/Blood.h
         Window.cpp
         Window.h
+        material_states/Gas.cpp
+        material_states/Gas.h
+        gasses/Steam.cpp
+        gasses/Steam.h
 )
 
 # Link to the actual SDL3 library.

@@ -16,9 +16,8 @@ protected:
     int y_;
     int density_;
     float temp_ = 0;
-    float conductivity_ = 0.5;
-    const float AIR_TEMP = 0;
-    const float AIR_CONDUCTIVITY = 0.5;
+    float conductivity_ = 0.5f;
+    const float AIR_CONDUCTIVITY = 0.5f;
     string type_;
     void setType(const string &type);
 

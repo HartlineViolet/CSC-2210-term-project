@@ -47,10 +47,7 @@ string Pixel::getType() const {
 }
 
 float Pixel::getTemp() const {
-    if (this != nullptr) {
-        return temp_;
-    }
-    return AIR_TEMP;
+    return temp_;
 }
 
 void Pixel::setTemp(float temp) {

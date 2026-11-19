@@ -18,6 +18,8 @@ private:
     vector<vector<int>> cursorPoints_;
     const float BORDER_SIZE {1.f};
     void addHelper(unique_ptr<Pixel> pixel);
+    const float AIR_TEMP = 0;
+    float calculateHeatTransfer(Pixel& current, Pixel& neighbor);
 public:
     const int SPEED {2};
     Simulation(int width, int height, int pixelSize);

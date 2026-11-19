@@ -11,7 +11,7 @@
 constexpr int WINDOW_WIDTH {1600};
 constexpr int WINDOW_HEIGHT {800};
 constexpr int PIXEL_SIZE {4};
-constexpr int CURSOR_SIZE {0};
+constexpr int CURSOR_SIZE {1};
 string type {"Sand"};
 
 const string SAVE_LOCATION {"./saves/local_save.txt"};
@@ -81,6 +81,9 @@ int main() {
                         break;
                     case SDLK_5:
                         type = "Honey";
+                        break;
+                    case SDLK_6:
+                        type = "Steam";
                         break;
                     default: break;
                 }
