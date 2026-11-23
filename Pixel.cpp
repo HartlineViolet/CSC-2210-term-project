@@ -51,9 +51,7 @@ float Pixel::getTemp() const {
 }
 
 void Pixel::setTemp(float temp) {
-    if (this != nullptr) {
-        temp_ = temp;
-    }
+    temp_ = temp;
 }
 
 void Pixel::setType(const string& type) {

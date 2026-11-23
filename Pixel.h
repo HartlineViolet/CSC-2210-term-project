@@ -4,6 +4,7 @@
 #include <vector>
 #include <SDL3/SDL.h>
 #include <string>
+//#include "Simulation.h"
 
 class Simulation;
 
@@ -12,9 +13,12 @@ using namespace std;
 class Pixel {
 protected:
     SDL_Color color_;
+    SDL_Color baseColor_;
+    SDL_Color altColor_;
     int x_;
     int y_;
     int density_;
+    float baseTemp_ = 100;
     float temp_ = 0;
     float conductivity_ = 0.5f;
     string type_;

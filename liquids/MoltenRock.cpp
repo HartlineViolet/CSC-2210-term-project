@@ -16,7 +16,7 @@ MoltenRock::MoltenRock(int x, int y): Liquid(x, y,
 
 void MoltenRock::tempInteraction(Simulation &simulation) {
     float currentTemp = getTemp();
-    if (currentTemp < 200.f) {
+    if (currentTemp < 300.f) {
         simulation.setPixel(make_unique<Rock>(x_, y_));
     }
 }

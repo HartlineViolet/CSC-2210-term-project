@@ -15,7 +15,7 @@ MoltenSteel::MoltenSteel(int x, int y): Liquid(x, y,
 
 void MoltenSteel::tempInteraction(Simulation &simulation) {
     float currentTemp = getTemp();
-    if (currentTemp < 300.f) {
+    if (currentTemp < 750.f) {
         simulation.setPixel(make_unique<Steel>(x_, y_));
     }
 }

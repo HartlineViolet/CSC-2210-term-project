@@ -36,6 +36,7 @@ int main() {
     SDL_Event event;
 
     bool mouseDown = false;
+    bool invOpen = false;
     int x {0};
     int y {0};
 
@@ -52,6 +53,7 @@ int main() {
         0,
         {100,100,100,255},
         PIXEL_SIZE);
+
 
 
     //game loop
@@ -86,6 +88,12 @@ int main() {
                         break;
                     case SDLK_7:
                         type = "MoltenRock";
+                        break;
+                    case SDLK_8:
+                        type = "Coal";
+                        break;
+                    case SDLK_Q:
+                        type = "TEMP";
                         break;
                     default: break;
                 }

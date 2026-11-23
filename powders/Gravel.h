@@ -4,7 +4,9 @@
 
 
 class Gravel : public Powder {
-
+public:
+    Gravel(int x, int y);
+    void tempInteraction(Simulation& simulation) override;
 };
 
 

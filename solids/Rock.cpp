@@ -15,7 +15,7 @@ static_cast<Uint8>(100+random(-COLOR_OFFSET,COLOR_OFFSET))}) {
 
 void Rock::tempInteraction(Simulation &simulation) {
     float currentTemp = getTemp();
-    if (currentTemp > 250.f) {
+    if (currentTemp > 350.f) {
         simulation.setPixel(make_unique<MoltenRock>(x_, y_));
     }
 }

@@ -11,7 +11,7 @@ Water::Water(int x, int y): Liquid(x, y,
     static_cast<Uint8>(165+random(-COLOR_OFFSET,COLOR_OFFSET)),}, 14) {
     setType("Water");
     setTemp(0.f);
-    setConductivity(0.7f);
+    setConductivity(1.3f);
 }
 
 void Water::tempInteraction(Simulation &simulation) {

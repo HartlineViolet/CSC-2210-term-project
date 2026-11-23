@@ -42,6 +42,8 @@ public:
     void drawOutline(int x, int y, SDL_Renderer* renderer);
     void clickEvent(string type, int x, int y);
 
+    void remove(Pixel& pixel);
+
     bool save(const string& filename) const;
     bool load(const string& filename);
 };

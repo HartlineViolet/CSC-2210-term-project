@@ -9,6 +9,7 @@
 #include "liquids/Honey.h"
 #include "liquids/MoltenRock.h"
 #include "liquids/Water.h"
+#include "powders/Coal.h"
 #include "powders/Sand.h"
 #include "solids/Rock.h"
 
@@ -164,6 +165,8 @@ void Simulation::addPixel(string type, int x, int y) {
         addHelper(make_unique<Steam>(x,y));
     } else if (type == "MoltenRock") {
         addHelper(make_unique<MoltenRock>(x,y));
+    } else if (type == "Coal") {
+        addHelper(make_unique<Coal>(x,y));
     }
 }
 
@@ -244,7 +247,7 @@ void Simulation::update() {
                 float temp = updateTemp(x, y);
                 grid_[y][x]->setTemp(temp);
                 grid_[y][x]->tempInteraction(*this);
-                grid_[y][x]->setTemp(temp);
+                //grid_[y][x]->setTemp(temp);
                 grid_[y][x]->update(*this);
             }
         }
@@ -378,9 +381,24 @@ void Simulation::clickEvent(string type, int x, int y) {
     for (auto& row : cursorPoints_) {
         for (int i = 0; i < row.size(); i++) {
             if (row[i] == 1) {
-                addPixel(type,x+j-cursorRadius_, y+i-cursorRadius_);
+                if (type != "TEMP") {
+                    addPixel(type,x+j-cursorRadius_, y+i-cursorRadius_);
+                } else {
+                    int yNew = y+i-cursorRadius_;
+                    int xNew = x+j-cursorRadius_;
+                    if (yNew>0 && yNew<grid_.size() && xNew>0 && xNew<grid_[yNew].size()) {
+                        if (grid_[yNew][xNew] != nullptr) {
+                            float temp = grid_[yNew][xNew]->getTemp();
+                            grid_[yNew][xNew]->setTemp(temp+15);
+                        }
+                    }
+                }
             }
         }
         j++;
     }
 }
+
+// void Simulation::remove(Pixel& pixel) {
+//     grid_[pixel.getY()][pixel.getX()] = nullptr;
+// }
