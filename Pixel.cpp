@@ -17,6 +17,10 @@ SDL_Color Pixel::getColor() const {
     return color_;
 }
 
+SDL_Color Pixel::getBaseColor() const {
+    return baseColor_;
+}
+
 int Pixel::getX() const {
     return x_;
 }

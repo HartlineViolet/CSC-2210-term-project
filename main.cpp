@@ -11,7 +11,8 @@ constexpr int WINDOW_WIDTH {1600};
 constexpr int WINDOW_HEIGHT {800};
 constexpr int PIXEL_SIZE {4};
 constexpr int CURSOR_SIZE {1};
-string type {"Sand"};
+constexpr int KEY_DELAY {10}; //frames
+string type {"TEMP"};
 
 const string SAVE_LOCATION {"./saves/local_save.txt"};
 
@@ -46,20 +47,28 @@ int main() {
 
     SDL_HideCursor();
 
+    Icon waterIcon {"./assets/water.txt","Water"};
+    Icon sandIcon {"./assets/sand.txt","Sand"};
+
+    vector<Icon*> materialIcons = {&waterIcon, &sandIcon};
+
     Window materialPicker = Window(
         WINDOW_WIDTH*2/3,
         WINDOW_HEIGHT*2/3,
-        0,
-        0,
-        {100,100,100,255},
+        WINDOW_WIDTH/2-WINDOW_WIDTH/3,
+        WINDOW_HEIGHT/2-WINDOW_HEIGHT/3,
+        {40,40,40},
         PIXEL_SIZE);
+    materialPicker.addIcons(materialIcons);
 
-
-
+    int keyDelay = 0;
     //game loop
     while (running) {
         Uint64 frameStart = SDL_GetPerformanceCounter();
         this_thread::sleep_for(chrono::milliseconds(5));
+        if (keyDelay > 0) {
+            keyDelay--;
+        }
 
         while (SDL_PollEvent(&event)) {
             if (event.type == SDL_EVENT_QUIT) {
@@ -67,6 +76,13 @@ int main() {
             }
 
             if (event.type == SDL_EVENT_KEY_DOWN) {
+                if (event.key.key == SDLK_TAB) {
+                    if (keyDelay == 0) {
+                        invOpen = !invOpen;
+                        keyDelay = KEY_DELAY;
+                        mouseDown = false;
+                    }
+                }
                 switch (event.key.key) {
                     case SDLK_1:
                         type = "Sand";
@@ -104,8 +120,18 @@ int main() {
                     if (simulation.save(SAVE_LOCATION)) {
                         cout << "Saved!\n";
                     } else {cout << "Failed to save\n";}
-                }else {
+                }else if (!invOpen) {
                     mouseDown = true;
+                } else {
+                    for (auto& m : materialIcons) {
+                        if (m->inBounds(event.button.x, event.button.y)) {
+                            type = m->type();
+                            for (auto& i : materialIcons) {
+                                i->setBorderColor({0,0,0,255});
+                            }
+                            m->setBorderColor({230,230,230,255});
+                        }
+                    }
                 }
             } else if (event.type == SDL_EVENT_MOUSE_BUTTON_UP) {
                 mouseDown = false;
@@ -119,9 +145,16 @@ int main() {
         }
         simulation.update();
         simulation.render(renderer);
+
+        if (invOpen) {
+            materialPicker.draw(renderer);
+        }
+
         simulation.renderMouse(x,y,renderer);
 
         saveIcon.draw(renderer, PIXEL_SIZE);
+
+
 
         SDL_RenderPresent(renderer);
         Uint64 frameEnd = SDL_GetPerformanceCounter();

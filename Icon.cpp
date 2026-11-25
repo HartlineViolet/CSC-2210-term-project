@@ -11,14 +11,19 @@ unordered_map<char, SDL_Color> COLORS;
 
 void initColors() {
     COLORS['0'] = {0,0,0,0};
+    COLORS['1'] = {0,0,0,255};
     COLORS['w'] = {255,255,255,255};
     COLORS['r'] = {255,0,0,255};
     COLORS['g'] = {0,255,0,255};
-    COLORS['b'] = {0,0,255,255};
+    COLORS['b'] = {84,192,255,255};
+    COLORS['n'] = {135,227,255,255};
+    COLORS['v'] = {153,248,255,255};
+    COLORS['y'] = {237,197,109,255};
+    COLORS['u'] = {214,160,66,255};
+    COLORS['t'] = {235,185,99,255};
 }
 
-
-Icon::Icon(string filename) {
+void Icon::initFile(string filename) {
     initColors();
     ifstream infile;
     infile.open(filename.c_str());
@@ -52,6 +57,16 @@ Icon::Icon(string filename) {
 }
 
 
+Icon::Icon(string filename) {
+    initFile(filename);
+}
+
+Icon::Icon(string filename, string type) {
+    initFile(filename);
+    type_ = std::move(type);
+}
+
+
 void Icon::draw(SDL_Renderer* renderer, float pixelSize) {
     /*draws the hitbox for the icon
     SDL_SetRenderDrawColor(renderer, 0, 0, 255, 255);
@@ -65,7 +80,7 @@ void Icon::draw(SDL_Renderer* renderer, float pixelSize) {
     SDL_RenderFillRect(renderer, &back);*/
     for (int y = height_ - 1; y >= 0; y--) {
         for (int x = 0; x < width_; x++) {
-            if (!iconGrid_[y][x].a) {
+            if (iconGrid_[y][x].a == 0) {
                 continue;
             }
             SDL_SetRenderDrawColor(renderer,
@@ -79,9 +94,45 @@ void Icon::draw(SDL_Renderer* renderer, float pixelSize) {
             SDL_RenderFillRect(renderer, &rect);
         }
     }
+}
 
+void Icon::draw(SDL_Renderer* renderer, float pixelSize, SDL_Color borderColor) {
+    SDL_SetRenderDrawColor(renderer,
+        borderColor.r, borderColor.g,
+        borderColor.b, borderColor.a);
+    SDL_FRect rect = {x_-pixelSize,y_-pixelSize,
+        static_cast<float>(width_)+pixelSize*2.f,
+        static_cast<float>(height_)+pixelSize*2.f};
+    SDL_RenderFillRect(renderer, &rect);
+    draw(renderer, pixelSize);
 }
 
 bool Icon::inBounds(int x, int y) const {
-    return x >= x_ && x <= x_ + width_ && y >= y_ && y <= y_ + height_;
+    bool result = x >= x_ && x <= x_ + width_ && y >= y_ && y <= y_ + height_;
+    return result;
+}
+
+void Icon::setPos(int x, int y) {
+    x_ = x;
+    y_ = y;
+}
+
+int Icon::getHeight() const {
+    return height_;
+}
+
+int Icon::getWidth() const {
+    return width_;
+}
+
+string Icon::type() const {
+    return type_;
+}
+
+void Icon::setBorderColor(SDL_Color color) {
+    borderColor_ = color;
+}
+
+SDL_Color Icon::borderColor() const {
+    return borderColor_;
 }

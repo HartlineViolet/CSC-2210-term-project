@@ -5,12 +5,13 @@
 constexpr int COLOR_OFFSET = 15;
 
 class Coal : public Powder{
-    SDL_Color baseColor_ = {static_cast<Uint8>(15+random(-COLOR_OFFSET,COLOR_OFFSET)),
-    static_cast<Uint8>(15+random(-COLOR_OFFSET,COLOR_OFFSET)),
-    static_cast<Uint8>(15+random(-COLOR_OFFSET,COLOR_OFFSET))};
-    SDL_Color altColor_ = {static_cast<Uint8>(220+random(-COLOR_OFFSET,COLOR_OFFSET)),
-    static_cast<Uint8>(15+random(-COLOR_OFFSET,COLOR_OFFSET)),
-    static_cast<Uint8>(15+random(-COLOR_OFFSET,COLOR_OFFSET))};
+    int colorDiff = random(-COLOR_OFFSET,COLOR_OFFSET);
+    SDL_Color baseColor_ = {static_cast<Uint8>(15+colorDiff),
+    static_cast<Uint8>(15+colorDiff),
+    static_cast<Uint8>(15+colorDiff)};
+    SDL_Color altColor_ = {static_cast<Uint8>(220+colorDiff),
+    static_cast<Uint8>(15+colorDiff),
+    static_cast<Uint8>(15+colorDiff)};
 public:
     Coal(int x, int y);
     void tempInteraction(Simulation& simulation) override;

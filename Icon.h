@@ -17,11 +17,21 @@ class Icon {
     int x_;
     int y_;
     vector<vector<SDL_Color>> iconGrid_;
-
+    string type_;
+    SDL_Color borderColor_ = {0,0,0,255};
 public:
     Icon(string filename);
+    Icon(string filename, string type);
+    void initFile(string filename);
     bool inBounds(int x, int y) const;
     void draw(SDL_Renderer* renderer, float pixelSize);
+    void draw(SDL_Renderer* renderer, float pixelSize, SDL_Color borderColor);
+    void setPos(int x, int y);
+    int getWidth() const;
+    int getHeight() const;
+    string type() const;
+    SDL_Color borderColor() const;
+    void setBorderColor(SDL_Color color);
 };
 
 

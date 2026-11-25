@@ -14,12 +14,15 @@ private:
     int height_;
     int x_;
     int y_;
-    vector<Icon> icons_;
+    vector<Icon*> icons_;
     int pixelSize_;
+    int xOffset = 20;
+    int yOffset = 20;
+    int space = 20;
 public:
     Window(int width, int height, int x, int y, SDL_Color color, int pixelSize);
-    void addIcon(Icon icon);
-    void addIcons(vector<Icon> icons);
+    void addIcon(Icon* icon);
+    void addIcons(const vector<Icon*>& icons);
     void draw(SDL_Renderer* renderer);
 };
 

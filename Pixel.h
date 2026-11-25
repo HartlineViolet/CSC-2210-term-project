@@ -31,6 +31,7 @@ public:
     virtual ~Pixel() = default;
     SDL_Color getColor() const;
     void setColor(SDL_Color color);
+    SDL_Color getBaseColor() const;
     int getX() const;
     int getY() const;
     void setPos(int x, int y);
