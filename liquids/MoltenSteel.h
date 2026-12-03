@@ -7,7 +7,7 @@
 class MoltenSteel : public Liquid{
     public:
     MoltenSteel(int x, int y);
-    void tempInteraction(Simulation& simulation) override;
+    //void tempInteraction(Simulation& simulation) override;
 };
 
 

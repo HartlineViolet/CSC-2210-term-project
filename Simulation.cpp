@@ -3,14 +3,22 @@
 #include <iostream>
 #include <fstream>
 #include <sstream>
+#include <utility>
 
+#include "gasses/Smoke.h"
 #include "gasses/Steam.h"
+#include "immovable_materials/Glass.h"
 #include "immovable_materials/Steel.h"
 #include "liquids/Honey.h"
+#include "liquids/MoltenCopper.h"
 #include "liquids/MoltenRock.h"
+#include "liquids/MoltenSteel.h"
 #include "liquids/Water.h"
 #include "powders/Coal.h"
+#include "powders/CopperPowder.h"
 #include "powders/Sand.h"
+#include "solids/Copper.h"
+#include "solids/Ice.h"
 #include "solids/Rock.h"
 
 using namespace std;
@@ -150,30 +158,44 @@ bool Simulation::movePixel(Pixel& pixel, int newX, int newY) {
 /*
  * adds a pixel to the grid
  */
-void Simulation::addPixel(string type, int x, int y) {
+void Simulation::addPixel(string type, int x, int y, bool bipass) {
     if (type == "Sand") {
-        addHelper(make_unique<Sand>(x, y));
+        addHelper(make_unique<Sand>(x, y), bipass);
     } else if (type == "Rock") {
-        addHelper(make_unique<Rock>(x, y));
+        addHelper(make_unique<Rock>(x, y), bipass);
     } else if (type == "Water") {
-        addHelper(make_unique<Water>(x, y));
+        addHelper(make_unique<Water>(x, y), bipass);
     } else if (type == "Steel") {
-        addHelper(make_unique<Steel>(x, y));
+        addHelper(make_unique<Steel>(x, y), bipass);
     } else if (type == "Honey") {
-        addHelper(make_unique<Honey>(x, y));
+        addHelper(make_unique<Honey>(x, y), bipass);
     } else if (type == "Steam") {
-        addHelper(make_unique<Steam>(x,y));
+        addHelper(make_unique<Steam>(x,y), bipass);
     } else if (type == "MoltenRock") {
-        addHelper(make_unique<MoltenRock>(x,y));
+        addHelper(make_unique<MoltenRock>(x,y), bipass);
+    } else if (type == "MoltenSteel") {
+        addHelper(make_unique<MoltenSteel>(x,y), bipass);
     } else if (type == "Coal") {
-        addHelper(make_unique<Coal>(x,y));
+        addHelper(make_unique<Coal>(x,y), bipass);
+    } else if (type == "Glass") {
+        addHelper(make_unique<Glass>(x, y), bipass);
+    } else if (type == "Smoke") {
+        addHelper(make_unique<Smoke>(x, y), bipass);
+    } else if (type == "Ice") {
+        addHelper(make_unique<Ice>(x, y), bipass);
+    } else if (type == "CopperPowder") {
+        addHelper(make_unique<CopperPowder>(x, y), bipass);
+    } else if (type == "Copper") {
+        addHelper(make_unique<Copper>(x, y), bipass);
+    } else if (type == "MoltenCopper") {
+        addHelper(make_unique<MoltenCopper>(x, y), bipass);
     }
 }
 
-void Simulation::addHelper(unique_ptr<Pixel> pixel) {
+void Simulation::addHelper(unique_ptr<Pixel> pixel, bool bipass) {
     int x = pixel->getX();
     int y = pixel->getY();
-    if (isEmpty(x, y)) {
+    if (isEmpty(x, y) || bipass) {
         grid_[y][x] = std::move(pixel);
     }
 }
@@ -186,6 +208,15 @@ void Simulation::setPixel(std::unique_ptr<Pixel> pixel) {
     int y = pixel->getY();
 
     grid_[y][x] = std::move(pixel);
+}
+
+void Simulation::setPixel(string type, int x, int y) {
+    //cout << type << endl;
+    addPixel(std::move(type), x, y, true);
+}
+
+void Simulation::setTemp(int x, int y, float temp) {
+    grid_[y][x]->setTemp(temp);
 }
 
 float Simulation::updateTemp(int x, int y) {
@@ -234,7 +265,7 @@ float Simulation::updateTemp(int x, int y) {
         tempChange += (AIR_TEMP - currentTemp) * AIR_CONDUCTIVITY * transferRate;
     }
 
-    return currentTemp + tempChange;
+    return currentTemp + (tempChange*grid_[y][x]->getConductivity());
 }
 
 /*
@@ -381,7 +412,8 @@ void Simulation::clickEvent(string type, int x, int y) {
     for (auto& row : cursorPoints_) {
         for (int i = 0; i < row.size(); i++) {
             if (row[i] == 1) {
-                if (type != "TEMP") {
+                if (type != "HEAT" && type != "HEAT2" && type != "HEAT3" &&
+                    type != "COLD" && type != "COLD2" && type != "COLD3") {
                     addPixel(type,x+j-cursorRadius_, y+i-cursorRadius_);
                 } else {
                     int yNew = y+i-cursorRadius_;
@@ -389,7 +421,19 @@ void Simulation::clickEvent(string type, int x, int y) {
                     if (yNew>0 && yNew<grid_.size() && xNew>0 && xNew<grid_[yNew].size()) {
                         if (grid_[yNew][xNew] != nullptr) {
                             float temp = grid_[yNew][xNew]->getTemp();
-                            grid_[yNew][xNew]->setTemp(temp+15);
+                            if (type == "HEAT") {
+                                grid_[yNew][xNew]->setTemp(temp + 15);
+                            } else if (type == "HEAT2") {
+                                grid_[yNew][xNew]->setTemp(temp + 75);
+                            } else if (type == "HEAT3") {
+                                grid_[yNew][xNew]->setTemp(temp + 500);
+                            } else if (type == "COLD") {
+                                grid_[yNew][xNew]->setTemp(temp - 15);
+                            } else if (type == "COLD2") {
+                                grid_[yNew][xNew]->setTemp(temp - 75);
+                            } else if (type == "COLD3") {
+                                grid_[yNew][xNew]->setTemp(temp - 500);
+                            }
                         }
                     }
                 }
@@ -397,6 +441,10 @@ void Simulation::clickEvent(string type, int x, int y) {
         }
         j++;
     }
+}
+
+void Simulation::setColor(int x, int y, SDL_Color c) {
+    grid_[y][x]->setColor(c);
 }
 
 // void Simulation::remove(Pixel& pixel) {

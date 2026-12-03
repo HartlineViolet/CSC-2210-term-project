@@ -17,7 +17,7 @@ private:
     int cursorRadius_ {1};
     vector<vector<int>> cursorPoints_;
     const float BORDER_SIZE {1.f};
-    void addHelper(unique_ptr<Pixel> pixel);
+    void addHelper(unique_ptr<Pixel> pixel, bool bipass);
     const float AIR_TEMP = 100.f;
     const float AIR_CONDUCTIVITY = 0.005f;
     float calculateHeatTransfer(Pixel& current, Pixel& neighbor);
@@ -30,12 +30,15 @@ public:
 
     bool movePixel(Pixel& pixel, int newX, int newY);
 
-    void addPixel(string type, int x, int y);
+    void addPixel(string type, int x, int y, bool bipass = false);
 
     void setPixel(unique_ptr<Pixel> pixel);
+    void setPixel(string type, int x, int y);
 
     void update();
     float updateTemp(int x, int y);
+    void setTemp(int x, int y, float temp);
+    void setColor(int x, int y, SDL_Color c);
 
     void render(SDL_Renderer* renderer) const;
     void renderMouse(int x, int y, SDL_Renderer* renderer);

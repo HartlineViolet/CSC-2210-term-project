@@ -9,13 +9,7 @@ MoltenSteel::MoltenSteel(int x, int y): Liquid(x, y,
     static_cast<Uint8>(107+random(-COLOR_OFFSET,COLOR_OFFSET)),
     static_cast<Uint8>(35+random(-COLOR_OFFSET,COLOR_OFFSET)),}, 120) {
     setType("MoltenSteel");
-    setTemp(650.0f);
     setConductivity(0.9f);
+    setFreezeType("Steel");
+    setFreezeTemp(1150.0f);
 };
-
-void MoltenSteel::tempInteraction(Simulation &simulation) {
-    float currentTemp = getTemp();
-    if (currentTemp < 750.f) {
-        simulation.setPixel(make_unique<Steel>(x_, y_));
-    }
-}

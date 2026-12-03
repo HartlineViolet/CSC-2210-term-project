@@ -1,12 +1,22 @@
 #include "Pixel.h"
+
+#include <algorithm>
+
 #include "SDL3/SDL_pixels.h"
 
 #include <iostream>
+#include <algorithm>
 #include <utility>
 #include <vector>
 #include <string>
+#include <unordered_map>
+
+
+#include "Simulation.h"
 
 using namespace std;
+
+const vector<string> metals = {"Steel", "Glass", "CopperPowder", "Copper", "MoltenCopper"};
 
 Pixel::Pixel(int x, int y) :
     x_{x}, y_{y}, color_{SDL_Color{255,255,255,255}} {}
@@ -75,5 +85,92 @@ int Pixel::random(int a, int b) {
 }
 
 void Pixel::tempInteraction(Simulation& simulation) {
+    float temp = temp_;
+    int x = x_;
+    int y = y_;
+    SDL_Color c = color_;
+    if (temp_ > meltTemp_) {
+        simulation.setPixel(meltType_, x_, y_);
+        //cout << meltType_ << endl;
+        simulation.setTemp(x,y,temp);
+        if (std::count(metals.begin(), metals.end(), type_) >= 1) {
+            simulation.setColor(x,y,c);
+        }
+        return;
+    } if (temp_ < freezeTemp_) {
+        simulation.setPixel(freezeType_, x_, y_);
+        simulation.setTemp(x,y,temp);
+        if (std::count(metals.begin(), metals.end(), type_) >= 1) {
+            simulation.setColor(x,y,c);
+        }
+        return;
+    }
 
+    //finish
+
+    if (std::count(metals.begin(), metals.end(), type_) >= 1) {
+        float heat = std::clamp(
+    (temp_ - baseTemp_) / (meltTemp_ - baseTemp_),
+    0.0f,
+    1.0f
+);
+
+        // Heating color
+        SDL_Color target;
+
+        // Red -> Orange -> Yellow -> White
+        if (heat < 0.33f) {
+            float t = heat / 0.33f;
+            target = {
+                255,
+                static_cast<Uint8>(40 + 80 * t),
+                static_cast<Uint8>(120 * t),
+                255
+            };
+        }
+        else if (heat < 0.66f) {
+            float t = (heat - 0.33f) / 0.33f;
+            target = {
+                255,
+                static_cast<Uint8>(120 + 100 * t),
+                static_cast<Uint8>(40 + 40 * t),
+                255
+            };
+        }
+        else {
+            float t = (heat - 0.66f) / 0.34f;
+            target = {
+                255,
+                static_cast<Uint8>(220 + 35 * t),
+                static_cast<Uint8>(80 + 175 * t),
+                255
+            };
+        }
+
+        // Preserve the original color when cold
+        float intensity = heat * 0.85f;
+
+        color_ = {
+            static_cast<Uint8>(baseColor_.r * (1.0f - intensity) + target.r * intensity),
+            static_cast<Uint8>(baseColor_.g * (1.0f - intensity) + target.g * intensity),
+            static_cast<Uint8>(baseColor_.b * (1.0f - intensity) + target.b * intensity),
+            baseColor_.a
+        };
+    }
+}
+
+void Pixel::setMeltTemp(float temp) {
+    meltTemp_ = temp;
+}
+
+void Pixel::setFreezeTemp(float temp) {
+    freezeTemp_ = temp;
+}
+
+void Pixel::setMeltType(string type) {
+    meltType_ = type;
+}
+
+void Pixel::setFreezeType(string type) {
+    freezeType_ = type;
 }

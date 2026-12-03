@@ -9,7 +9,7 @@ set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/$<CONFIGURATION>")
 # This assumes the SDL source is available in vendored/SDL
 add_subdirectory(vendored/SDL EXCLUDE_FROM_ALL)
 
-set(CMAKE_CXX_STANDARD 14)
+set(CMAKE_CXX_STANDARD 17)
 
 add_executable(CSC_2210_term_project
         main.cpp
@@ -65,6 +65,12 @@ add_executable(CSC_2210_term_project
         powders/Coal.h
         gasses/Smoke.cpp
         gasses/Smoke.h
+        solids/Ice.cpp
+        solids/Ice.h
+        solids/Copper.cpp
+        solids/Copper.h
+        liquids/MoltenCopper.cpp
+        liquids/MoltenCopper.h
 )
 
 # Link to the actual SDL3 library.

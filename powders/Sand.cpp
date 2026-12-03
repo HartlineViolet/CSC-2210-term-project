@@ -11,13 +11,15 @@ Sand::Sand(int x, int y) : Powder(x, y,
     setType("Sand");
     setTemp(100.f);
     setConductivity(0.1f);
+    setMeltTemp(400.f);
+    setMeltType("Glass");
 }
 
-void Sand::tempInteraction(Simulation &simulation) {
-    float currentTemp = getTemp();
-    if (currentTemp > 400.f) {
-        simulation.setPixel(make_unique<Glass>(x_, y_));
-    }
-}
+// void Sand::tempInteraction(Simulation &simulation) {
+//     float currentTemp = getTemp();
+//     if (currentTemp > 400.f) {
+//         simulation.setPixel(make_unique<Glass>(x_, y_));
+//     }
+// }
 
 

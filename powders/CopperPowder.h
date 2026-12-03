@@ -4,6 +4,8 @@
 
 
 class CopperPowder : public Powder{
+public:
+    CopperPowder(int x, int y);
 };
 
 

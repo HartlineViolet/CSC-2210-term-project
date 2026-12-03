@@ -18,13 +18,24 @@ protected:
     int x_;
     int y_;
     int density_;
-    float baseTemp_ = 100;
+    float baseTemp_ = 100.f;
+    float baseHotTemp_ = 300.f;
     float temp_ = 0;
+    float meltTemp_ = 200.f;
+    float freezeTemp_ = 0.f;
+    int tempColorScaling_ = 1;
     float conductivity_ = 0.5f;
     string type_;
-    void setType(const string &type);
-
+    string freezeType_;
+    string meltType_;
     const int GRAVITY = 100;
+
+    void setType(const string &type);
+    void setConductivity(float conductivity);
+    void setMeltTemp(float temp);
+    void setFreezeTemp(float temp);
+    void setMeltType(string meltType);
+    void setFreezeType(string freezeType);
 public:
     Pixel(int x, int y);
     Pixel(int x, int y, SDL_Color color);
@@ -42,7 +53,7 @@ public:
     float getTemp() const;
     void setTemp(float temp);
     float getConductivity() const;
-    void setConductivity(float conductivity);
+
 
     int random(int a, int b); //helper for generating colors
 };

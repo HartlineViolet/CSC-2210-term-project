@@ -8,7 +8,7 @@
 class Water : public Liquid{
 public:
     Water(int x, int y);
-    void tempInteraction(Simulation& simulation) override;
+    //void tempInteraction(Simulation& simulation) override;
 };
 
 

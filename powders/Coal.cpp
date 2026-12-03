@@ -16,10 +16,10 @@ void Coal::tempInteraction(Simulation &simulation) {
     if (currentTemp > 200.f) {
         setColor(altColor_);
         setConductivity(0.6f);
-        float tempChange = (600.f-currentTemp)/40.f;
+        float tempChange = (800.f-currentTemp)/40.f;
         setTemp(currentTemp+tempChange+0.02f);
 
-        if (currentTemp > 600.f) {
+        if (currentTemp > 800.f) {
             simulation.setPixel(make_unique<Smoke>(x_, y_));
         }
     } else {

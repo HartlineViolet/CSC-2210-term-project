@@ -7,7 +7,7 @@
 class Steel : public ImmovableMaterial {
     public:
     Steel(int x, int y);
-    void tempInteraction(Simulation& simulation) override;
+    //void tempInteraction(Simulation& simulation) override;
 };
 
 

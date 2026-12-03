@@ -4,9 +4,11 @@
 
 
 class MoltenRock : public Liquid {
+protected:
+    float temp_ = 650.f;
 public:
     MoltenRock(int x, int y);
-    void tempInteraction(Simulation& simulation) override;
+    //void tempInteraction(Simulation& simulation) override;
 };
 
 

@@ -9,4 +9,5 @@ Glass::Glass(int x, int y) : ImmovableMaterial(x, y,
     setType("Glass");
     setTemp(100.f);
     setConductivity(0.8f);
+    setMeltTemp(1500.f);
 }

@@ -12,7 +12,7 @@ constexpr int WINDOW_HEIGHT {800};
 constexpr int PIXEL_SIZE {4};
 constexpr int CURSOR_SIZE {1};
 constexpr int KEY_DELAY {10}; //frames
-string type {"TEMP"};
+string type {"Sand"};
 
 const string SAVE_LOCATION {"./saves/local_save.txt"};
 
@@ -108,8 +108,26 @@ int main() {
                     case SDLK_8:
                         type = "Coal";
                         break;
+                    case SDLK_9:
+                        type = "CopperPowder";
+                        break;
                     case SDLK_Q:
-                        type = "TEMP";
+                        type = "HEAT";
+                        break;
+                    case SDLK_A:
+                        type = "HEAT2";
+                        break;
+                    case SDLK_Z:
+                        type = "HEAT3";
+                        break;
+                    case SDLK_W:
+                        type = "COLD";
+                        break;
+                    case SDLK_S:
+                        type = "COLD2";
+                        break;
+                    case SDLK_X:
+                        type = "COLD3";
                         break;
                     default: break;
                 }
