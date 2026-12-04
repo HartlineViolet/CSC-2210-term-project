@@ -4,6 +4,10 @@
 
 Solid::Solid(int x, int y, SDL_Color c): Pixel(x, y, c) {};
 
+string Solid::getState() const {
+    return "Solid";
+}
+
 /*
  * Solids can only move straight down
  */

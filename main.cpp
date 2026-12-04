@@ -97,19 +97,13 @@ int main() {
                         type = "Steel";
                         break;
                     case SDLK_5:
-                        type = "Honey";
-                        break;
-                    case SDLK_6:
-                        type = "Steam";
-                        break;
-                    case SDLK_7:
-                        type = "MoltenRock";
-                        break;
-                    case SDLK_8:
                         type = "Coal";
                         break;
-                    case SDLK_9:
+                    case SDLK_6:
                         type = "CopperPowder";
+                        break;
+                    case SDLK_7:
+                        type = "GoldPowder";
                         break;
                     case SDLK_Q:
                         type = "HEAT";

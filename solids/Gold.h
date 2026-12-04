@@ -4,6 +4,8 @@
 
 
 class Gold : public Solid{
+public:
+    Gold(int x, int y);
 };
 
 

@@ -7,9 +7,10 @@ CopperPowder::CopperPowder(int x, int y) : Powder(x, y,
     setType("CopperPowder");
     setTemp(100.f);
     setConductivity(1.f);
-    setMeltTemp(600.f);
+    setMeltTemp(750.f);
     setMeltType("MoltenCopper");
-    baseColor_ = {static_cast<Uint8>(146+random(-COLOR_OFFSET,COLOR_OFFSET)),
-    static_cast<Uint8>(76+random(-COLOR_OFFSET,COLOR_OFFSET)),
-    static_cast<Uint8>(20+random(-COLOR_OFFSET/2,COLOR_OFFSET/2))};
+    int colorOffset = random(-COLOR_OFFSET,COLOR_OFFSET);
+    baseColor_ = {static_cast<Uint8>(146+colorOffset),
+    static_cast<Uint8>(76+colorOffset),
+    static_cast<Uint8>(20+colorOffset/2)};
 }

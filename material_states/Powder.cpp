@@ -5,6 +5,10 @@ Powder::Powder(int x, int y, SDL_Color c, int dispersal): Pixel(x, y, c) {
     dispersal_ = dispersal;
 }
 
+string Powder::getState() const {
+    return "Powder";
+}
+
 void Powder::update(Simulation& simulation) {
     //try to move down
     for (int i {0}; i < simulation.SPEED; i++) {

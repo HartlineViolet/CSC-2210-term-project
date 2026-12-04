@@ -7,6 +7,7 @@ class ImmovableMaterial : public Pixel{
     public:
     ImmovableMaterial(int x, int y, SDL_Color c);
     void update(Simulation& simulation) override;
+    string getState() const override;
 };
 
 

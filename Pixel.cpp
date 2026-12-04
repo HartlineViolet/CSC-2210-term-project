@@ -16,7 +16,9 @@
 
 using namespace std;
 
-const vector<string> metals = {"Steel", "Glass", "CopperPowder", "Copper", "MoltenCopper"};
+const vector<string> metals = {"Steel","MoltenSteel",
+    "CopperPowder", "Copper", "MoltenCopper",
+    "GoldPowder","Gold","MoltenGold"};
 
 Pixel::Pixel(int x, int y) :
     x_{x}, y_{y}, color_{SDL_Color{255,255,255,255}} {}
@@ -76,6 +78,10 @@ float Pixel::getConductivity() const {
     return conductivity_;
 }
 
+string Pixel::getState() const {
+    return state_;
+}
+
 void Pixel::setConductivity(float conductivity) {
     conductivity_ = conductivity;
 }
@@ -112,8 +118,7 @@ void Pixel::tempInteraction(Simulation& simulation) {
         float heat = std::clamp(
     (temp_ - baseTemp_) / (meltTemp_ - baseTemp_),
     0.0f,
-    1.0f
-);
+    1.0f);
 
         // Heating color
         SDL_Color target;
@@ -158,6 +163,8 @@ void Pixel::tempInteraction(Simulation& simulation) {
         };
     }
 }
+
+void Pixel::materialInteraction(Simulation &simulation) {}
 
 void Pixel::setMeltTemp(float temp) {
     meltTemp_ = temp;

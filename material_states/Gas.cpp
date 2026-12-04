@@ -4,6 +4,10 @@ Gas::Gas(int x, int y, SDL_Color c, int dispersal): Pixel(x, y, c) {
     dispersal_ = dispersal;
 };
 
+string Gas::getState() const {
+    return "Gas";
+}
+
 void Gas::update(Simulation &simulation) {
     int x = getX();
     int y = getY();

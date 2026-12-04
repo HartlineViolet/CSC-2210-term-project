@@ -4,6 +4,10 @@ Liquid::Liquid(int x, int y, SDL_Color c, int dispersal): Pixel(x, y, c) {
     dispersal_ = dispersal;
 };
 
+string Liquid::getState() const {
+    return "Liquid";
+}
+
 void Liquid::update(Simulation &simulation) {
     int x = getX();
     int y = getY();

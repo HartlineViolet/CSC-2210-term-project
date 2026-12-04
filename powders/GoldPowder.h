@@ -5,6 +5,8 @@
 
 
 class GoldPowder : public Powder {
+public:
+    GoldPowder(int x, int y);
 };
 
 

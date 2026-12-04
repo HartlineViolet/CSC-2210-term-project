@@ -8,6 +8,7 @@ class Solid : public Pixel{
     public:
     Solid(int x, int y, SDL_Color c);
     void update(Simulation& simulation) override;
+    string getState() const override;
 };
 
 

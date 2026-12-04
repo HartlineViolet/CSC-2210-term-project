@@ -11,15 +11,20 @@
 #include "immovable_materials/Steel.h"
 #include "liquids/Honey.h"
 #include "liquids/MoltenCopper.h"
+#include "liquids/MoltenGold.h"
 #include "liquids/MoltenRock.h"
 #include "liquids/MoltenSteel.h"
 #include "liquids/Water.h"
 #include "powders/Coal.h"
 #include "powders/CopperPowder.h"
+#include "powders/GoldPowder.h"
 #include "powders/Sand.h"
 #include "solids/Copper.h"
+#include "solids/Gold.h"
 #include "solids/Ice.h"
 #include "solids/Rock.h"
+
+const SDL_Color BACKGROUND_COLOR {40,40,40,255};
 
 using namespace std;
 
@@ -189,6 +194,12 @@ void Simulation::addPixel(string type, int x, int y, bool bipass) {
         addHelper(make_unique<Copper>(x, y), bipass);
     } else if (type == "MoltenCopper") {
         addHelper(make_unique<MoltenCopper>(x, y), bipass);
+    } else if (type == "GoldPowder") {
+        addHelper(make_unique<GoldPowder>(x, y), bipass);
+    } else if (type == "MoltenGold") {
+        addHelper(make_unique<MoltenGold>(x, y), bipass);
+    } else if (type == "Gold") {
+        addHelper(make_unique<Gold>(x, y), bipass);
     }
 }
 
@@ -286,7 +297,8 @@ void Simulation::update() {
 }
 
 void Simulation::render(SDL_Renderer* renderer) const {
-    SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
+    SDL_SetRenderDrawColor(renderer, BACKGROUND_COLOR.r, BACKGROUND_COLOR.g,
+        BACKGROUND_COLOR.b, BACKGROUND_COLOR.a);
     SDL_RenderClear(renderer);
 
     for (const auto& row : grid_) {

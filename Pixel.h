@@ -12,6 +12,7 @@ using namespace std;
 
 class Pixel {
 protected:
+    string state_;
     SDL_Color color_;
     SDL_Color baseColor_;
     SDL_Color altColor_;
@@ -49,10 +50,12 @@ public:
     void describe() const;
     virtual void update(Simulation& simulation) = 0;
     virtual void tempInteraction(Simulation& simulation);
+    virtual void materialInteraction(Simulation& simulation);
     string getType() const;
     float getTemp() const;
     void setTemp(float temp);
     float getConductivity() const;
+    virtual string getState() const;
 
 
     int random(int a, int b); //helper for generating colors

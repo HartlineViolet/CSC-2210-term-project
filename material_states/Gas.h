@@ -9,6 +9,7 @@ protected:
 public:
     Gas(int x, int y, SDL_Color c, int dispersal);
     void update(Simulation& simulation) override;
+    string getState() const override;
 };
 
 

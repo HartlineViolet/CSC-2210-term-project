@@ -10,6 +10,7 @@ MoltenSteel::MoltenSteel(int x, int y): Liquid(x, y,
     static_cast<Uint8>(35+random(-COLOR_OFFSET,COLOR_OFFSET)),}, 120) {
     setType("MoltenSteel");
     setConductivity(0.9f);
+    setMeltTemp(1250.f);
     setFreezeType("Steel");
     setFreezeTemp(1150.0f);
 };
