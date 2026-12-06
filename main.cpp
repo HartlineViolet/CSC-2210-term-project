@@ -105,6 +105,9 @@ int main() {
                     case SDLK_7:
                         type = "GoldPowder";
                         break;
+                    case SDLK_8:
+                        type = "Mimic";
+                        break;
                     case SDLK_Q:
                         type = "HEAT";
                         break;

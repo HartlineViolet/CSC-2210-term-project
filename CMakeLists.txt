@@ -75,6 +75,8 @@ add_executable(CSC_2210_term_project
         liquids/MoltenGold.h
         liquids/Mimic.cpp
         liquids/Mimic.h
+        gasses/MimicGas.cpp
+        gasses/MimicGas.h
 )
 
 # Link to the actual SDL3 library.

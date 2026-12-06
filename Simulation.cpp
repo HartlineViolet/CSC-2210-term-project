@@ -5,11 +5,13 @@
 #include <sstream>
 #include <utility>
 
+#include "gasses/MimicGas.h"
 #include "gasses/Smoke.h"
 #include "gasses/Steam.h"
 #include "immovable_materials/Glass.h"
 #include "immovable_materials/Steel.h"
 #include "liquids/Honey.h"
+#include "liquids/Mimic.h"
 #include "liquids/MoltenCopper.h"
 #include "liquids/MoltenGold.h"
 #include "liquids/MoltenRock.h"
@@ -200,6 +202,10 @@ void Simulation::addPixel(string type, int x, int y, bool bipass) {
         addHelper(make_unique<MoltenGold>(x, y), bipass);
     } else if (type == "Gold") {
         addHelper(make_unique<Gold>(x, y), bipass);
+    } else if (type == "Mimic") {
+        addHelper(make_unique<Mimic>(x, y), bipass);
+    } else if (type == "MimicGas") {
+        addHelper(make_unique<MimicGas>(x, y), bipass);
     }
 }
 
@@ -224,6 +230,16 @@ void Simulation::setPixel(std::unique_ptr<Pixel> pixel) {
 void Simulation::setPixel(string type, int x, int y) {
     //cout << type << endl;
     addPixel(std::move(type), x, y, true);
+}
+
+Pixel* Simulation::getPixel(int x, int y) const {
+    if (x < 0 || y < 0 ||
+        y >= grid_.size() ||
+        x >= grid_[y].size()) {
+        return nullptr;
+    }
+
+    return grid_[y][x].get();
 }
 
 void Simulation::setTemp(int x, int y, float temp) {
@@ -289,6 +305,7 @@ void Simulation::update() {
                 float temp = updateTemp(x, y);
                 grid_[y][x]->setTemp(temp);
                 grid_[y][x]->tempInteraction(*this);
+                grid_[y][x]->materialInteraction(*this);
                 //grid_[y][x]->setTemp(temp);
                 grid_[y][x]->update(*this);
             }

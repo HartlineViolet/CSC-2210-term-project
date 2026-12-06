@@ -27,6 +27,7 @@ public:
     void setCursor(int radius);
 
     bool isEmpty(int x, int y) const;
+    Pixel* getPixel(int x, int y) const;
 
     bool movePixel(Pixel& pixel, int newX, int newY);
 

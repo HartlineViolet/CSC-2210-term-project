@@ -4,7 +4,9 @@
 #include "../material_states/Liquid.h"
 
 class Mimic : public Liquid {
-    public:
+private:
+    SDL_Color generateColor();
+public:
     Mimic(int x, int y);
     void materialInteraction(Simulation& simulation) override;
 };
