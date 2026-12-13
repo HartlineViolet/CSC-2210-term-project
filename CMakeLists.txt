@@ -82,5 +82,8 @@ add_executable(CSC_2210_term_project
 # Link to the actual SDL3 library.
 target_link_libraries(CSC_2210_term_project PRIVATE SDL3::SDL3)
 
-file(COPY "${CMAKE_SOURCE_DIR}/assets"
-        DESTINATION "${CMAKE_BINARY_DIR}")
+add_custom_command(TARGET CSC_2210_term_project POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${CMAKE_SOURCE_DIR}/assets"
+        "$<TARGET_FILE_DIR:CSC_2210_term_project>/assets"
+)
