@@ -23,38 +23,72 @@ void initColors() {
     COLORS['t'] = {235,185,99,255};
 }
 
+
 void Icon::initFile(string filename) {
     initColors();
-    ifstream infile;
-    infile.open(filename.c_str());
-    if (infile.is_open()) {
-        string line;
-        getline(infile,line);
-        width_ = stoi(line);
-        getline(infile,line);
-        height_ = stoi(line);
-        getline(infile,line);
-        x_ = stoi(line);
-        getline(infile,line);
-        y_ = stoi(line);
 
-        iconGrid_.resize(height_);
+    ifstream infile(filename);
 
-        for (auto& row : iconGrid_) {
-            row.resize(width_);
+    if (!infile.is_open()) {
+        cerr << "Failed to open icon file: " << filename << endl;
+        return;
+    }
+
+    string line;
+
+    if (!getline(infile, line)) return;
+    width_ = stoi(line)/4;
+
+    if (!getline(infile, line)) return;
+    height_ = stoi(line)/4;
+
+    if (!getline(infile, line)) return;
+    x_ = stoi(line);
+
+    if (!getline(infile, line)) return;
+    y_ = stoi(line);
+
+    // Validate dimensions
+    if (width_ <= 0 || height_ <= 0) {
+        cerr << "Invalid icon dimensions: " << filename << endl;
+        width_ = height_ = 0;
+        return;
+    }
+
+    iconGrid_.assign(height_, vector<SDL_Color>(width_, {0,0,0,0}));
+
+    for (int j = 0; j < height_; j++) {
+        if (!getline(infile, line)) {
+            cerr << "Missing icon row: " << filename << endl;
+            iconGrid_.clear();
+            width_ = height_ = 0;
+            return;
         }
-        int j = 0 ;
-        while (getline(infile, line)) {
-            int i = 0;
-            for (char c : line) {
-                iconGrid_[j][i] = COLORS[c];
-                i++;
+
+        if (line.size() != width_) {
+            cerr << "Incorrect row width in: " << filename
+                 << " Row: " << j
+                 << " Expected: " << width_
+                 << " Got: " << line.size() << endl;
+
+            iconGrid_.clear();
+            width_ = height_ = 0;
+            return;
+        }
+
+        for (int i = 0; i < width_; i++) {
+            auto it = COLORS.find(line[i]);
+
+            if (it == COLORS.end()) {
+                cerr << "Unknown color character: " << line[i] << endl;
+                continue;
             }
-            j++;
+
+            iconGrid_[j][i] = it->second;
         }
     }
-    infile.close();
 }
+
 
 
 Icon::Icon(string filename) {
@@ -108,8 +142,8 @@ void Icon::draw(SDL_Renderer* renderer, float pixelSize, SDL_Color borderColor) 
 }
 
 bool Icon::inBounds(int x, int y) const {
-    bool result = x >= x_ && x <= x_ + width_ && y >= y_ && y <= y_ + height_;
-    return result;
+    return x >= x_ && x < x_ + width_ &&
+           y >= y_ && y < y_ + height_;
 }
 
 void Icon::setPos(int x, int y) {

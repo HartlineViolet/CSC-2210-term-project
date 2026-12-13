@@ -12,10 +12,10 @@ using namespace std;
  *an Icon is a black and white image read from a binary txt file
  */
 class Icon {
-    int width_;
-    int height_;
-    int x_;
-    int y_;
+    int width_ = 0;
+    int height_ = 0;
+    int x_ = 0;
+    int y_ = 0;
     vector<vector<SDL_Color>> iconGrid_;
     string type_;
     SDL_Color borderColor_ = {0,0,0,255};
